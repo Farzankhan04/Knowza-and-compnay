@@ -6,7 +6,7 @@ const SV=[["GST Registration & Returns","New registration, monthly and quarterly
 ["Partnership & LLP Registration","Deed drafting, registration and LLP filings.","Partners, professionals"],
 ["Society / Trust / NGO Registrations","Formation of societies, trusts and non-profits with the right documents.","Non-profit groups"],
 ["MSME-Udyam / BRN Registration","Udyam certificate and BRN so you can access MSME benefits.","Small businesses"],
-["Project & CMA Report","Bank-ready project reports and CMA data for loan applications.","Loan seekers"],
+["ISO 9001:2015 Certification","Quality management system certification to build trust and win tenders.","Manufacturers, service firms, tenderers"],
 ["NGO Darpan & CSR Registration","NGO Darpan ID and CSR-1 registration for funding eligibility.","NGOs seeking funding"],
 ["Start-up India Registration","DPIIT recognition to unlock start-up benefits.","Early-stage ventures"],
 ["Import Export License (IEC Code)","IEC code for importing and exporting goods or services.","Traders, exporters"],
@@ -15,9 +15,9 @@ const SV=[["GST Registration & Returns","New registration, monthly and quarterly
 ["FSSAI Registration & Annual Return","Food licence, renewal and annual return filing.","Food businesses"],
 ["Proprietorship Firm Registration","Quick set-up of a proprietorship with the right registrations.","Solo owners"],
 ["Accounting & Bookkeeping Services","Regular books, reconciliations and reports you can rely on.","Growing businesses"]];
-const P=location.pathname.split('/').pop()||'index.html',L=[["index.html","Home"],["services.html","Services"],["about.html","About"],["contact.html","Contact"]];
+const P=location.pathname.split('/').pop()||'index.html',L=[["index.html","Home"],["services.html","Services"],["tools.html","Free Tools"],["about.html","About"],["contact.html","Contact"]];
 const WA="https://wa.me/919220848705?text=";
-document.body.insertAdjacentHTML('afterbegin',`<header><div class="w nav"><a class="brand" href="index.html"><img src="${LG}" alt="Knowza logo"><span>Knowza<small>and Company</small></span></a><button class="bg" aria-label="Menu">&#9776;</button><nav>${L.map(l=>`<a href="${l[0]}" class="${P==l[0]?'on':''}">${l[1]}</a>`).join('')}<a class="btn" href="${WA}Hello%20Knowza%20and%20Company">WhatsApp us</a></nav></div></header>`);
+document.body.insertAdjacentHTML('afterbegin',`<header><div class="w nav"><a class="brand" href="index.html"><img src="${LG}" alt="Knowza logo"><span>Knowza<small>and Company</small></span></a><button class="bg" aria-label="Menu">&#9776;</button><nav>${L.map(l=>`<a href="${l[0]}" class="${P==l[0]?'on':''}">${l[1]}</a>`).join('')}<a class="btn" href="book.html">Free consultation</a></nav></div></header>`);
 document.body.insertAdjacentHTML('beforeend',`<a class="wa" href="${WA}Hello" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.200.1.3 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.3 1.700 2.100 1.200 1 2.100 1.3 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg></a>
 <footer><div class="w"><div class="fg"><div><a class="brand" href="index.html"><img src="${LG}" alt="Knowza logo" style="height:52px"><span>Knowza<small>and Company</small></span></a><p style="color:#8ea3bb;margin-top:1.2rem;max-width:32ch;font-size:.95rem">Tax, registration and compliance services across India, led by Advocate Imran Khan.</p></div>
 <div><h4>Explore</h4><ul>${L.map(l=>`<li><a href="${l[0]}">${l[1]}</a></li>`).join('')}</ul></div>
@@ -35,7 +35,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.1+'s';io.observe(e)});
 document.querySelectorAll('.sc').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}});
 const f=document.querySelector('form');if(f){const sel=f.querySelector('select');SV.forEach(s=>sel.add(new Option(s[0])));
-f.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('fm');try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(r.ok){f.reset();m.style.color='#2f6b3f';m.textContent='Thank you! We have received your enquiry and will contact you shortly.'}else throw 0}catch(_){m.style.color='#b3261e';m.textContent='Could not send. Please use WhatsApp or email instead.'}};document.getElementById('wb').onclick=e=>{e.preventDefault();const d=new FormData(f);open(WA+encodeURIComponent(`Hello Knowza and Company,\nName: ${d.get('name')}\nPhone: ${d.get('phone')}\nService: ${d.get('service')}\n${d.get('message')}`),'_blank')}}
+f.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('fm');try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(r.ok){f.reset();m.style.color='#2f6b3f';m.textContent='Thank you! We have received your enquiry and will contact you shortly.'}else throw 0}catch(_){m.style.color='#b3261e';m.textContent='Could not send. Please use WhatsApp or email instead.'}};document.getElementById('wb').onclick=e=>{e.preventDefault();const d=new FormData(f);open(WA+encodeURIComponent('Hello Knowza and Company,\n'+[...d.entries()].filter(x=>x[1]&&x[0][0]!='_').map(x=>x[0]+': '+x[1]).join('\n')),'_blank')}}
 
 document.body.insertAdjacentHTML('afterbegin',`<div id="pl"><img src="${LG}" alt=""></div><div id="pb"></div>`);
 addEventListener('load',()=>setTimeout(()=>document.getElementById('pl').classList.add('x'),700));
@@ -46,3 +46,5 @@ document.querySelectorAll('[data-c]').forEach(e=>co.observe(e));
 const hm=document.querySelector('.mark img');if(hm&&matchMedia('(hover:hover)').matches)addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;hm.style.animation='none';hm.style.transform=`translate(${x*30}px,${y*24}px) rotate(${x*5}deg)`;hm.style.transition='transform .3s'});
 if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.sc').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
 document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')})}
+
+document.querySelectorAll('input[type=date]').forEach(i=>i.min=new Date().toISOString().slice(0,10));
