@@ -12,7 +12,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
 header.s{background:rgba(6,10,18,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(207,228,246,.12)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
 .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--f);font-size:1.3rem;color:#fff}
-.brand img{height:40px}.brand small{display:block;font:12px var(--s);color:var(--mute);margin-top:-4px}
+.brand img{height:48px;filter:drop-shadow(0 0 14px rgba(59,120,189,.6))}.brand span{font:600 1.7rem/1 var(--f);letter-spacing:.04em;background:linear-gradient(180deg,#fff,#9fc3e6);-webkit-background-clip:text;background-clip:text;color:transparent}.brand small{display:block;font:italic 400 .85rem var(--f);letter-spacing:.14em;margin-top:5px;-webkit-text-fill-color:#8ea3bb}
 nav{display:flex;gap:2.2rem;align-items:center}
 nav a{position:relative;font-size:.95rem;color:#b9c9db}
 nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:100%;background:var(--ice);transform:scaleX(0);transform-origin:right;transition:transform .35s}
@@ -26,7 +26,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}nav
 .hero p{max-width:50ch;margin:1.6rem 0 2.2rem;color:#a9bbd0;font-size:1.15rem}
 .cta{display:flex;gap:1rem;flex-wrap:wrap}
 .mark{position:relative;display:grid;place-items:center}
-.mark img{width:100%;max-width:440px;filter:drop-shadow(0 0 60px rgba(59,120,189,.45));animation:fl 7s ease-in-out infinite}
+.mark img{width:100%;max-width:480px;filter:drop-shadow(0 0 60px rgba(59,120,189,.45));animation:fl 7s ease-in-out infinite}
 .mark svg{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible}
 .mark path{fill:none;stroke:var(--ice);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 3.2s .6s cubic-bezier(.6,0,.2,1) forwards;opacity:.7}
 @keyframes dr{to{stroke-dashoffset:0}}@keyframes fl{50%{transform:translateY(-14px)}}
