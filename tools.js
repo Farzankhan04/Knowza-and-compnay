@@ -2,20 +2,27 @@ const R=n=>'\u20b9'+Math.round(n).toLocaleString('en-IN'),$=s=>document.querySel
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pnl').forEach(x=>x.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on');history.replaceState(null,'','#'+t.dataset.p)});
 if(location.hash){const t=document.querySelector('.tab[data-p="'+location.hash.slice(1)+'"]');t&&t.click()}
 const wl=m=>WA+encodeURIComponent(m);
-/* INCOME TAX (FY 2026-27, resident individual) */
-function slab(x,b){let t=0,p=0;for(const [l,r] of b){if(x>p)t+=(Math.min(x,l)-p)*r;p=l}return t}
-const NEW=[[4e5,0],[8e5,.05],[12e5,.1],[16e5,.15],[20e5,.2],[24e5,.25],[Infinity,.3]];
-function taxCalc(){const g=V('ti'),out=$('#tres');
- if(!g){out.innerHTML='<h3>Your result</h3><p style="margin-top:1rem;color:#8ea3bb">Enter your annual income to compare the old and new regimes.</p>';return}
- const sal=$('#sal').checked,age=+$('#age').value;
- const tn=Math.max(0,g-(sal?75000:0));let t1=slab(tn,NEW);t1=tn<=12e5?0:Math.min(t1,tn-12e5);
- const ded=Math.min(V('d80c'),150000)+Math.min(V('d80d'),100000)+V('hra')+Math.min(V('hl'),200000)+Math.min(V('nps'),50000)+V('oth');
- const to=Math.max(0,g-(sal?50000:0)-ded),ex=[250000,300000,500000][age];
- let t2=slab(to,[[ex,0],[5e5,.05],[1e6,.2],[Infinity,.3]]);if(to<=5e5)t2=0;
- const n=t1*1.04,o=t2*1.04,mx=Math.max(n,o,1),best=n<=o?'New':'Old',save=Math.abs(n-o);
- const card=(nm,v,tx)=>`<div class="rw" style="border:0;padding-bottom:0"><span>${nm} regime${best==nm?'<span class="win">Better</span>':''}</span><b style="font-weight:500">${R(v)}</b></div><div class="bar"><i style="width:${v/mx*100}%"></i></div><small style="color:#8ea3bb">Taxable income ${R(tx)}</small><div style="height:1rem"></div>`;
- out.innerHTML=`<h3>Estimated tax (incl. 4% cess)</h3><div class="big2" style="margin:.8rem 0">${R(Math.min(n,o))}</div><p style="color:#a9bbd0;margin-bottom:1.4rem">${save<1?'Both regimes give the same tax.':`<b style="color:#fff">${best} regime</b> saves you ${R(save)}.`} Effective rate ${(Math.min(n,o)/g*100).toFixed(1)}%.</p>${card('New',n,tn)}${card('Old',o,to)}<a class="btn" style="margin-top:.6rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I used the tax calculator (income '+R(g)+') and would like help with my ITR.')}">Get my ITR filed by Knowza</a>`}
-document.querySelectorAll('#incometax input,#incometax select').forEach(e=>e.addEventListener('input',taxCalc));taxCalc();
+/* INCOME TAX UI */
+const TPN={ind:'Individual',huf:'HUF',aop:'AOP / BOI',ajp:'Artificial juridical person',firm:'Firm / LLP',dom:'Domestic company','for':'Foreign company',coop:'Co-operative society',loc:'Local authority'};let SEL=-1;
+function gv(id){const e=document.getElementById(id);return e&&!e.closest('.hide')?(+e.value||0):0}
+function gc(id){const e=document.getElementById(id);return !!(e&&!e.closest('.hide')&&e.checked)}
+function readP(){const tp=$('#tp').value,P={tp};['sal','basic','hraRecv','rent','otherEx','pt','rent2','mun','hpInt','selfInt','biz','stcg111','l112a','lOth','stcgOth','intSav','intFD','div','othInc','win','vda','agri','d80c','d1b','d2','dself','dpar','d80e','d80g','dOth'].forEach(k=>P[k]=gv(k));
+ P.res=$('#res').value=='r';P.age=+$('#age').value;P.metro=$('#metro').value=='m';P.parsen=gc('parsen');P.mmr=tp=='aop'&&($('#ashare').value=='i'||$('#amem').value=='y');P.turnHi=$('#dturn').value=='hi';P.bab=gc('dbab');P.bae=gc('cbae');P.book=gv('dbook');P.paid=gv('paid');return P}
+function vis(){const tp=$('#tp').value;document.querySelectorAll('#incometax [data-for]').forEach(e=>e.classList.toggle('hide',!e.dataset.for.split(',').includes(tp)))}
+function rows(a){return a.filter(x=>x).map(x=>`<div class="rw"><span>${x[0]}</span><b style="font-weight:${x[2]?600:400}">${(x[1]||0)<0?'- '+R(-x[1]):R(x[1]||0)}</b></div>`).join('')}
+function taxCalc(){vis();const P=readP(),out=$('#tres');
+ const inc=Math.abs(P.sal)+Math.abs(P.rent2)+Math.abs(P.biz)+P.stcg111+P.l112a+P.lOth+P.stcgOth+P.intSav+P.intFD+P.div+P.othInc+P.win+P.vda;
+ if(!inc){out.innerHTML='<h3>Your result</h3><p style="margin-top:1rem;color:#8ea3bb">Enter your income to see the tax, regime comparison and a full breakdown.</p>';return}
+ const sc=scen(P);let best=0;sc.forEach((s,i)=>{if(s.r.total<sc[best].r.total)best=i});const sel=SEL>=0&&SEL<sc.length?SEL:best,s=sc[sel],r=s.r,mx=Math.max(...sc.map(x=>x.r.total),1);
+ const diff=sc.length>1?Math.abs(sc[0].r.total-sc[1].r.total):0,paid=P.paid,bal=s.r.total-paid;
+ const cards=sc.map((x,i)=>`<button type="button" class="sc2 ${i==sel?'on':''}" data-i="${i}"><span>${x.name}${i==best&&sc.length>1?'<span class="win">Lowest</span>':''}</span><b>${R(x.r.total)}</b><div class="bar"><i style="width:${x.r.total/mx*100}%"></i></div></button>`).join('');
+ const spec=r.s111+r.l112,sp0=P.stcg111+Math.max(0,P.l112a-125000)+P.lOth;
+ const bd=rows([['Salary (after exemptions and standard deduction)',s.h.sal],['House property',s.h.hp],['Business / profession',s.h.biz],['Short-term gains (slab rate)',s.h.stcgO],['Other sources',s.h.oth],['Gross total income',s.h.gti,1],['Less: deductions',-s.d],['Taxable income (slab / normal rate)',r.N,1],sp0?['Capital gains at special rates',sp0]:0,(P.win+P.vda)?['Winnings and virtual digital assets',P.win+P.vda]:0,['Total income',r.T,1],
+  ['Tax on normal income',r.nt],r.tcg?['Tax on capital gains',r.tcg]:0,r.tw?['Tax on winnings / VDA',r.tw]:0,r.reb?['Less: rebate under 87A',-r.reb]:0,r.mrl?['Less: marginal relief on rebate',-r.mrl]:0,r.su+r.msr?['Surcharge (after marginal relief)',r.su]:0,['Health and education cess (4%)',r.cess],s.matA?['MAT applies: 14% of book profit is higher',s.matA-0]:0,['Total tax',r.total,1],paid?['Taxes already paid',-paid]:0,[bal>=0?'Tax payable':'Refund due',Math.abs(bal),1]]);
+ out.innerHTML=`<h3>${TPN[P.tp]}, tax year 2026-27</h3><div class="big2" style="margin:.8rem 0">${R(Math.min(...sc.map(x=>x.r.total)))}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${sc.length>1&&diff>=1?`<b style="color:#fff">${sc[best].name}</b> is lower by ${R(diff)}.`:'Estimated total tax including surcharge and cess.'} Effective rate ${(Math.min(...sc.map(x=>x.r.total))/Math.max(1,r.T)*100).toFixed(1)}% of total income.</p>${cards}<h3 style="margin:1.4rem 0 .4rem;font-size:1.05rem">Breakdown: ${s.name}</h3>${bd}<a class="btn" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I used the tax calculator for a '+TPN[P.tp]+' (estimated tax '+R(r.total)+') and need help with filing.')}">Get this filed by Knowza</a>`;
+ out.querySelectorAll('.sc2').forEach(b=>b.onclick=()=>{SEL=+b.dataset.i;taxCalc()})}
+const ic=document.getElementById('incometax');['input','change'].forEach(ev=>ic.addEventListener(ev,e=>{if(e.target.id=='tp')SEL=-1;taxCalc()}));
+$('#jr').onclick=()=>$('#tres').scrollIntoView({behavior:'smooth',block:'start'});taxCalc();
 /* GST */
 function gstCalc(){const a=V('ga'),c=$('#gr').value=='c';$('#gcw').style.display=c?'block':'none';const r=c?V('gc'):+$('#gr').value,inc=$('#gm').value=='rm',ig=$('#gs').value=='ig';
  let b,t;if(inc){b=a/(1+r/100);t=a-b}else{b=a;t=a*r/100}
