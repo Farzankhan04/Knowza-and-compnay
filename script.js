@@ -44,8 +44,4 @@ document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>
 
 document.querySelectorAll('input[type=date]').forEach(i=>i.min=new Date().toISOString().slice(0,10));
 
-const sc=document.querySelector('.scene');if(sc&&matchMedia('(hover:hover)').matches)addEventListener('mousemove',e=>{sc.style.setProperty('--mx',e.clientX/innerWidth-.5);sc.style.setProperty('--my',e.clientY/innerHeight-.5)});
 const tp=document.querySelector('.top');addEventListener('scroll',()=>tp&&tp.classList.toggle('on',scrollY>700),{passive:true});
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const g=document.createElement('div');g.id='cg';document.body.appendChild(g);addEventListener('mousemove',e=>{g.style.transform='translate('+(e.clientX-200)+'px,'+(e.clientY-200)+'px)'})}
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.target||a.hasAttribute('download')||e.metaKey||e.ctrlKey||e.shiftKey)return;const u=new URL(a.href,location);if(u.origin!=location.origin||u.pathname==location.pathname||!/(\.html?|\/)$/.test(u.pathname))return;e.preventDefault();document.body.classList.add('leave');setTimeout(()=>location.href=a.href,260)});
-addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('leave')});
