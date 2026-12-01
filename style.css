@@ -61,7 +61,7 @@ footer h4{font:600 .95rem var(--s);color:#fff;margin-bottom:1rem}footer li{list-
 footer a:hover{color:#fff}.fb{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3.5rem;padding:1.4rem 0;border-top:1px solid rgba(207,228,246,.1);color:#6d829b;font-size:.88rem}
 .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4)}
 .wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pg 2.4s infinite}@keyframes pg{to{transform:scale(1.7);opacity:0}}
-@media(max-width:900px){.hero .w,.split,.cg,.fg,.pn,.st{grid-template-columns:1fr}.lockup{order:-1;max-width:290px}.bg{display:block}
+@media(max-width:900px){.hero .w,.split,.cg,.fg,.pn,.st{grid-template-columns:1fr}.hl{order:-1;max-width:220px}.bg{display:block}
 header nav{position:fixed;inset:78px 0 auto;flex-direction:column;background:#060a12;padding:2rem;gap:1.5rem;transform:translateY(-130%);visibility:hidden;transition:transform .4s,visibility .4s}header nav.o{transform:none;visibility:visible}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.ld>*{opacity:1;transform:none}.mark path{stroke-dashoffset:0}}
 
@@ -126,14 +126,21 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;back
 .pr{max-width:820px}.pr h2{font-size:1.5rem;margin:2.2rem 0 .6rem}.pr p,.pr li{color:#3c4e64;margin:.6rem 0}.pr ul{padding-left:1.3rem}.pr a{color:#3b78bd}
 .brand img{height:40px;width:auto}@media(max-width:900px){.brand img{height:34px}}
 
-.lockup{width:100%;max-width:480px;margin-inline:auto;display:flex;flex-direction:column}
-.lm{width:100%;height:auto;display:block;animation:mk 1.5s .8s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 40px rgba(59,120,189,.4))}
-.lw{margin-top:-1.4rem;padding-left:7%}
-.kn{display:block;font:600 clamp(1.9rem,6vw,3.1rem)/1 'Cinzel',serif;letter-spacing:.3em;white-space:nowrap}
+.lg2{display:flex;flex-wrap:wrap;gap:1.2rem}
+
+.hl{width:100%;max-width:340px;margin-inline:auto}
+.lockup{width:100%;container-type:inline-size;display:flex;flex-direction:column}
+.lm{width:100%;height:auto;display:block;animation:mk 1.5s .8s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 30px rgba(59,120,189,.4))}
+.lw{margin-top:1.1rem;padding-left:6%}
+.kn{display:block;font:600 clamp(1.3rem,5vw,2.1rem)/1 'Cinzel',serif;font-size:10cqw;letter-spacing:.28em;white-space:nowrap}
 .kn i{display:inline-block;font-style:normal;color:#eaf3fc;text-shadow:0 0 24px rgba(140,192,234,.45);animation:fly 1.3s var(--d) cubic-bezier(.2,.8,.2,1) both}
-.co{display:block;margin-top:.7rem;padding-left:.2em;font:italic 500 clamp(1.05rem,3.2vw,1.7rem) 'Cormorant Garamond',serif;letter-spacing:.34em;color:#9db8d8;animation:co 1.4s 2.1s cubic-bezier(.2,.8,.2,1) both}
+.co{display:block;margin-top:.6rem;padding-left:.2em;font:italic 500 clamp(.95rem,3vw,1.3rem) 'Cormorant Garamond',serif;font-size:5.6cqw;letter-spacing:.34em;color:#9db8d8;animation:co 1.4s 2.1s cubic-bezier(.2,.8,.2,1) both}
+.tg{position:relative;margin-top:1.3rem;padding:1rem 0 0 6%;font:italic 400 clamp(.9rem,3.4vw,1.15rem) 'Fraunces',Georgia,serif;color:#cfe4f6}
+.tg::before{content:"";position:absolute;top:0;left:6%;height:1px;width:46px;background:linear-gradient(90deg,#3b78bd,#8cc0ea);transform-origin:left;animation:ln 1s 3.3s cubic-bezier(.2,.8,.2,1) both}
+.tw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.15em}.tw i{display:inline-block;font-style:italic;transform:translateY(115%);animation:wu .9s var(--d) cubic-bezier(.2,.8,.2,1) both}
 @keyframes mk{from{opacity:0;transform:scale(.55) rotate(-10deg);filter:blur(12px)}}
 @keyframes fly{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(8px)}}
-@keyframes co{from{opacity:0;transform:translateX(140px);letter-spacing:1.1em;filter:blur(6px)}}
-.lg2{display:flex;flex-wrap:wrap;gap:1.2rem}
-@media(prefers-reduced-motion:reduce){.lm,.kn i,.co{animation:none!important}}
+@keyframes co{from{opacity:0;transform:translateX(120px);letter-spacing:1.1em;filter:blur(6px)}}
+@keyframes ln{from{transform:scaleX(0)}}
+@media(max-width:900px){.hl{order:-1;max-width:210px}}
+@media(prefers-reduced-motion:reduce){.lm,.kn i,.co,.tw i,.tg::before{animation:none!important}.tw i{transform:none}}
