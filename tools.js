@@ -1,5 +1,5 @@
 const R=n=>'\u20b9'+Math.round(n).toLocaleString('en-IN'),$=s=>document.querySelector(s),V=id=>+document.getElementById(id).value||0;
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pnl').forEach(x=>x.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on');history.replaceState(null,'','#'+t.dataset.p)});
+document.querySelectorAll('.tabs>.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tabs>.tab,.pnl').forEach(x=>{x.classList.remove('on');x.removeAttribute&&x.setAttribute('aria-selected','false')});t.classList.add('on');t.setAttribute('aria-selected','true');document.getElementById(t.dataset.p).classList.add('on');history.replaceState(null,'','#'+t.dataset.p)});
 if(location.hash){const t=document.querySelector('.tab[data-p="'+location.hash.slice(1)+'"]');t&&t.click()}
 const wl=m=>WA+encodeURIComponent(m);
 /* INCOME TAX UI */
