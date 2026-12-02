@@ -45,3 +45,10 @@ document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>
 document.querySelectorAll('input[type=date]').forEach(i=>i.min=new Date().toISOString().slice(0,10));
 
 const tp=document.querySelector('.top');addEventListener('scroll',()=>tp&&tp.classList.toggle('on',scrollY>700),{passive:true});
+
+(function(){const b=document.querySelector('.th');if(!b)return;const r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
+const set=l=>{r.toggleAttribute('data-theme',false);if(l)r.setAttribute('data-theme','light');b.setAttribute('aria-pressed',l);b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');if(m)m.content=l?'#f3f6fa':'#060a12'};
+set(r.getAttribute('data-theme')==='light');
+b.onclick=()=>{const l=r.getAttribute('data-theme')!=='light';set(l);try{localStorage.setItem('kz-theme',l?'light':'dark')}catch(e){}}})();
+
+if(P=='index.html'){try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0)}
