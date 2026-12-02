@@ -77,7 +77,7 @@ dd();
   if(days<=0){out.innerHTML='<h3>No delay</h3><p style="margin-top:1rem;color:#a9bbd0">The return and payment are on or before the due date, so no late fee or interest applies.</p>';return}
   const nil=q('lt_n').checked,rate=nil?20:50,cap=nil?500:+q('lt_a').value,raw=days*rate,fee=Math.min(raw,cap),capped=raw>cap;
   let intr=0,rows='';
-  if(r=='3b'){const t=N('lt_t'),b=N('lt_b'),base=Math.max(0,t-b),i1=base*.18*days/365,i2=N('lt_i')*.24*days/365;intr=Math.round(i1)+Math.round(i2);
+  if(r=='3b'){const nl=q('lt_n').checked,t=nl?0:N('lt_t'),b=nl?0:N('lt_b'),base=Math.max(0,t-b),i1=base*.18*days/365,i2=nl?0:N('lt_i')*.24*days/365;intr=Math.round(i1)+Math.round(i2);
    rows+=`<div class="rw"><span>Interest at 18% on ${RR(base)}</span><b style="font-weight:400">${RR(i1)}</b></div>`;if(i2)rows+=`<div class="rw"><span>Interest at 24% on ITC ${RR(N('lt_i'))}</span><b style="font-weight:400">${RR(i2)}</b></div>`}
   const total=fee+intr;
   out.innerHTML=`<h3>Estimated amount payable</h3><div class="big2" style="margin:.8rem 0">${RR(total)}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${days} day${days>1?'s':''} of delay.${capped?' Late fee has reached the maximum for this slab.':''}</p>
@@ -85,5 +85,7 @@ dd();
   ${r=='3b'?`<div class="rw" style="margin-top:.6rem"><span>Interest (rounded)</span><b style="font-weight:600">${RR(intr)}</b></div>${rows}`:'<div class="rw"><span>Interest</span><b style="font-weight:400">None for GSTR-1</b></div>'}
   <div class="rw"><span>Total</span><b>${RR(total)}</b></div><a class="btn" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I have a delayed GST return and need help filing it. The calculator shows about '+RR(total)+'.')}">Get help with late GST filing</a>`}
  q('lt_f').onclick=()=>{const m=q('lt_m').value;if(!m)return;const a=m.split('-').map(Number),day=q('lt_r').value=='3b'?20:11;q('lt_d').value=iso(new Date(a[0],a[1],day));calc()};
+ const nl=()=>{const on=q('lt_n').checked;['lt_t','lt_b','lt_i'].forEach(id=>{const e=q(id);if(on){e.dataset.keep=e.value;e.value='0';e.disabled=true}else{e.disabled=false;e.value=e.dataset.keep!==undefined?e.dataset.keep:e.value;delete e.dataset.keep}})};
+ q('lt_n').addEventListener('change',()=>{nl();calc()});
  document.getElementById('gstlate').addEventListener('input',calc);document.getElementById('gstlate').addEventListener('change',calc);calc();
  window.__ltcalc=calc})();
