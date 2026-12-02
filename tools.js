@@ -66,3 +66,24 @@ function dd(){const ev=events().filter(e=>DF=='all'||e.c==DF),t0=new Date();t0.s
  document.querySelectorAll('#dfl .tab').forEach(b=>b.onclick=()=>{DF=b.dataset.f;dd()});
  document.querySelectorAll('#dlist .rm').forEach(b=>b.onclick=()=>ics(ev[+b.dataset.i]))}
 dd();
+
+/* GST LATE FEE AND INTEREST */
+(function(){const q=id=>document.getElementById(id),N=id=>+q(id).value||0,pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const ms=s=>{if(!s)return NaN;const a=s.split('-').map(Number);return Date.UTC(a[0],a[1]-1,a[2])},RR=n=>'\u20b9'+Math.round(n).toLocaleString('en-IN');
+ q('lt_p').value=iso(new Date());
+ function calc(){const r=q('lt_r').value,out=q('lt_res'),d=ms(q('lt_d').value),p=ms(q('lt_p').value);q('lt_tx').style.display=r=='3b'?'block':'none';
+  if(isNaN(d)||isNaN(p)){out.innerHTML='<h3>Your result</h3><p style="margin-top:1rem;color:#8ea3bb">Enter the due date and the date of filing or payment to see the late fee and interest.</p>';return}
+  const days=Math.round((p-d)/864e5);
+  if(days<=0){out.innerHTML='<h3>No delay</h3><p style="margin-top:1rem;color:#a9bbd0">The return and payment are on or before the due date, so no late fee or interest applies.</p>';return}
+  const nil=q('lt_n').checked,rate=nil?20:50,cap=nil?500:+q('lt_a').value,raw=days*rate,fee=Math.min(raw,cap),capped=raw>cap;
+  let intr=0,rows='';
+  if(r=='3b'){const t=N('lt_t'),b=N('lt_b'),base=Math.max(0,t-b),i1=base*.18*days/365,i2=N('lt_i')*.24*days/365;intr=Math.round(i1)+Math.round(i2);
+   rows+=`<div class="rw"><span>Interest at 18% on ${RR(base)}</span><b style="font-weight:400">${RR(i1)}</b></div>`;if(i2)rows+=`<div class="rw"><span>Interest at 24% on ITC ${RR(N('lt_i'))}</span><b style="font-weight:400">${RR(i2)}</b></div>`}
+  const total=fee+intr;
+  out.innerHTML=`<h3>Estimated amount payable</h3><div class="big2" style="margin:.8rem 0">${RR(total)}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${days} day${days>1?'s':''} of delay.${capped?' Late fee has reached the maximum for this slab.':''}</p>
+  <div class="rw"><span>Late fee (${RR(rate)} a day${capped?', capped':''})</span><b style="font-weight:600">${RR(fee)}</b></div><div class="rw"><span>&nbsp;&nbsp;CGST</span><b style="font-weight:400">${RR(fee/2)}</b></div><div class="rw"><span>&nbsp;&nbsp;SGST / UTGST</span><b style="font-weight:400">${RR(fee/2)}</b></div>
+  ${r=='3b'?`<div class="rw" style="margin-top:.6rem"><span>Interest (rounded)</span><b style="font-weight:600">${RR(intr)}</b></div>${rows}`:'<div class="rw"><span>Interest</span><b style="font-weight:400">None for GSTR-1</b></div>'}
+  <div class="rw"><span>Total</span><b>${RR(total)}</b></div><a class="btn" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I have a delayed GST return and need help filing it. The calculator shows about '+RR(total)+'.')}">Get help with late GST filing</a>`}
+ q('lt_f').onclick=()=>{const m=q('lt_m').value;if(!m)return;const a=m.split('-').map(Number),day=q('lt_r').value=='3b'?20:11;q('lt_d').value=iso(new Date(a[0],a[1],day));calc()};
+ document.getElementById('gstlate').addEventListener('input',calc);document.getElementById('gstlate').addEventListener('change',calc);calc();
+ window.__ltcalc=calc})();
