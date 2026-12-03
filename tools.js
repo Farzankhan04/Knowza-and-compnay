@@ -89,3 +89,104 @@ dd();
  q('lt_n').addEventListener('change',()=>{nl();calc()});
  document.getElementById('gstlate').addEventListener('input',calc);document.getElementById('gstlate').addEventListener('change',calc);calc();
  window.__ltcalc=calc})();
+
+/* TDS RATE CALCULATOR (FY 2026-27, residents) */
+(function(){const q=id=>document.getElementById(id),RR=n=>'\u20b9'+Math.round(n).toLocaleString('en-IN');
+ const G=['Contractors and professionals','Rent and property','Commission and business benefits','Interest, dividend and funds','Payments to partners','Purchases, e-commerce and others'];
+ const L=[
+ ['c',0,'194C','Contractor, sub-contractor, job work, manpower supply','393(1) Table 6(i)',{i:1,o:2},{t:'c',s:3e4,a:1e5},'26Q'],
+ ['jp',0,'194J','Professional fees, director fees, royalty, non-compete fees','393(1) Table 6(iii)',10,{t:'a',a:5e4},'26Q'],
+ ['jt',0,'194J','Technical services, call centre, film royalty','393(1) Table 6(iii)',2,{t:'a',a:5e4},'26Q'],
+ ['m',0,'194M','Contractor or professional paid by an individual or HUF not under audit','',2,{t:'a',a:5e6},'26QD'],
+ ['i2',1,'194-I(b)','Rent of land, building or furniture','393(1) Table 2(ii)',10,{t:'m',a:5e4},'26Q'],
+ ['i1',1,'194-I(a)','Rent of plant, machinery or equipment','393(1) Table 2(ii)',2,{t:'m',a:5e4},'26Q'],
+ ['ib',1,'194-IB','Rent paid by an individual or HUF not under audit','',2,{t:'m',a:5e4},'26QC'],
+ ['ia',1,'194-IA','Purchase of immovable property (not agricultural land)','393(1) Table 3(i)',1,{t:'s',a:5e6,ge:1},'26QB'],
+ ['h',2,'194H','Commission or brokerage (not insurance)','393(1) Table 1(ii)',2,{t:'a',a:2e4},'26Q'],
+ ['r',2,'194R','Business benefit or perquisite (gifts, free trips etc.)','',10,{t:'a',a:2e4},'26Q'],
+ ['aB',3,'194A','Interest from a bank, co-operative bank or post office','393(1) Table 5(ii)',10,{t:'a',a:5e4},'26Q'],
+ ['aS',3,'194A','Bank or post office interest, payee is a senior citizen','393(1) Table 5(ii)',10,{t:'a',a:1e5},'26Q'],
+ ['aO',3,'194A','Interest from other payers (not a bank)','393(1) Table 5(iii)',10,{t:'a',a:1e4},'26Q'],
+ ['d',3,'194','Dividend','',10,{t:'a',a:1e4},'26Q'],
+ ['k',3,'194K','Income from mutual fund units','',10,{t:'a',a:1e4},'26Q'],
+ ['t',4,'194T','Salary, remuneration, bonus, commission or interest paid to a partner','393(3) Table 7',10,{t:'a',a:2e4},'26Q'],
+ ['q',5,'194Q','Purchase of goods (on the amount above \u20b950 lakh in a year)','',.1,{t:'x',a:5e6},'26Q'],
+ ['o',5,'194O','E-commerce operator paying a seller (limit applies to individual or HUF sellers)','',.1,{t:'a',a:5e5},'26Q'],
+ ['s',5,'194S','Transfer of virtual digital assets (crypto)','',1,{t:'a',a:5e4},'26Q'],
+ ['b',5,'194B','Winnings from lottery, crossword or card games','',30,{t:'s',a:1e4},'26Q']];
+ const sel=q('td_s');G.forEach((g,gi)=>{const og=document.createElement('optgroup');og.label=g;L.filter(x=>x[1]==gi).forEach(x=>{const o=new Option(x[2]+'  '+x[3],x[0]);og.appendChild(o)});sel.appendChild(og)});
+ const N=id=>+q(id).value||0,tl=(d,id)=>{const e=q(id);return e};
+ function calc(){const x=L.find(r=>r[0]==sel.value),out=q('td_res'),a=N('td_a');q('td_pw').style.display=x[0]=='c'?'block':'none';q('td_mw').style.display=x[5]&&x[6].t=='m'?'block':'none';
+  if(!a){out.innerHTML='<h3>Your result</h3><p style="margin-top:1rem;color:#8ea3bb">Choose the payment type and enter the amount to see the TDS rate and amount.</p>';return}
+  const tot=Math.max(N('td_t'),a),prior=tot-a,th=x[6],mo=Math.max(1,N('td_m')||1);let rate=typeof x[5]=='object'?x[5][q('td_p').value]:x[5],noPan=q('td_n').value=='n';
+  if(noPan)rate=(x[0]=='q'||x[0]=='o')?Math.max(rate,5):Math.max(rate,20);
+  let applies=false,base=a,why='';
+  if(th.t=='a'){applies=tot>th.a;if(applies&&prior<=th.a){base=tot;if(prior>0)why='The yearly limit is crossed with this payment, so TDS is due on the full amount paid so far.'}}
+  else if(th.t=='c'){applies=a>th.s||tot>th.a;if(tot>th.a&&prior<=th.a&&prior>0){if(a<=th.s){base=tot;why='The yearly limit is crossed with this payment, so TDS is due on the full amount paid so far.'}else why='If earlier payments below the single-payment limit crossed the yearly limit and no TDS was deducted on them, TDS is also due on those now.'}}
+  else if(th.t=='m'){applies=a/mo>th.a}
+  else if(th.t=='s'){applies=th.ge?a>=th.a:a>th.a}
+  else if(th.t=='x'){applies=tot>th.a;base=prior>=th.a?a:Math.max(0,tot-th.a)}
+  const tds=applies?base*rate/100:0,lim=th.t=='c'?RR(th.s)+' a payment or '+RR(th.a)+' a year':th.t=='m'?RR(th.a)+' a month':th.t=='s'?RR(th.a)+' (single payment)':RR(th.a)+' a year';
+  const ref=x[4]?'Income-tax Act, 2025: section '+x[4]:'Income-tax Act, 2025: section 393 (TDS table)';
+  const rows=[['Section (old numbering)',x[2]],['Rate applied',rate+'%'+(noPan?' (no PAN)':'')],['Limit for TDS',lim],['TDS applies?',applies?'Yes':'No, below the limit'],applies&&base!=a?['Amount TDS is calculated on',RR(base)]:0,['TDS to deduct now',RR(tds),1],['Net amount payable to the payee',RR(a-tds),1]];
+  const due=applies?'<div class="rw"><span>Deposit the TDS by</span><b style="font-weight:400">7th of the next month (30 April for March)</b></div><div class="rw"><span>Reported in</span><b style="font-weight:400">Form '+x[7]+'</b></div>':'';
+  out.innerHTML=`<h3>${x[3]}</h3><div class="big2" style="margin:.8rem 0">${RR(tds)}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${applies?(rate+'% TDS on '+RR(base)+'.'):'No TDS is required on this payment at the current limits.'} ${why}</p>${rows.filter(r=>r).map(r=>`<div class="rw"><span>${r[0]}</span><b style="font-weight:${r[2]?600:400}">${r[1]}</b></div>`).join('')}${due}<div class="rw"><span>${ref}</span><b></b></div><a class="btn" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I need help with TDS (section '+x[2]+') compliance and returns.')}">Get help with TDS returns</a>`}
+ const p=q('tds');p.addEventListener('input',calc);p.addEventListener('change',calc);calc()})();
+/* WHICH ITR FORM */
+(function(){const q=id=>document.getElementById(id),ck=id=>{const e=q(id);return !!(e&&!e.closest('.hide')&&e.checked)};
+ const D={'ITR-1':['ITR-1 (Sahaj)','The simplest form for a resident individual with salary, pension, up to two house properties and interest income.'],'ITR-2':['ITR-2','For individuals and HUFs with no business or professional income, but with capital gains, foreign assets, higher income or other special items.'],'ITR-3':['ITR-3','For individuals and HUFs with business or professional income that is not covered by the presumptive scheme, or who are partners in a firm.'],'ITR-4':['ITR-4 (Sugam)','For residents with presumptive business or professional income under section 44AD, 44ADA or 44AE and total income up to \u20b950 lakh.'],'ITR-5':['ITR-5','For partnership firms, LLPs, AOPs and BOIs.'],'ITR-6':['ITR-6','For companies, other than those claiming exemption under section 11.'],'ITR-7':['ITR-7','For trusts, NGOs, institutions, political parties and persons filing under the special provisions (such as section 139(4A)).']};
+ function calc(){const tp=q('if_t').value;document.querySelectorAll('#itrform [data-for]').forEach(e=>e.classList.toggle('hide',!e.dataset.for.split(',').includes(tp)));
+  const res=q('if_res'),R=[],K=[];let f;const pers=tp=='ind'||tp=='huf',res_=q('if_r').value=='r',le=q('if_i').value=='l';
+  const biz=ck('if_biz'),pre=ck('if_pre'),part=ck('if_part'),hp2=ck('if_hp2'),cg2=ck('if_cg2'),vda=ck('if_vda'),fr=ck('if_for'),dr=ck('if_dir'),un=ck('if_unl'),ag=ck('if_agr'),wn=ck('if_win'),ls=ck('if_loss');
+  const common=[];if(!le)common.push('Total income is above \u20b950 lakh');if(!res_)common.push('You are a non-resident or RNOR');if(hp2)common.push('You have more than two house properties');if(cg2)common.push('You have capital gains beyond the small listed-equity limit');if(vda)common.push('You have crypto or virtual digital asset gains');if(fr)common.push('You have foreign income or assets');if(dr)common.push('You are a director in a company');if(un)common.push('You hold unlisted equity shares');if(ag)common.push('Agricultural income is above \u20b95,000');if(wn)common.push('You have lottery, race or game winnings');if(ls)common.push('You have losses to carry forward');
+  if(pers){if(biz||part){f='ITR-3';R.push(biz?'You have business or professional income with books of account.':'Partners of a firm report their remuneration and interest as business income.')}
+   else if(pre){const bl=common;if(!bl.length){f='ITR-4';R.push('Your business income is under the presumptive scheme and you meet the ITR-4 conditions.')}else{f='ITR-3';R.push('Presumptive income, but ITR-4 cannot be used because:');bl.forEach(x=>R.push('- '+x))}}
+   else{if(tp=='ind'&&!common.length){f='ITR-1';R.push('Resident individual with total income up to \u20b950 lakh and only simple income items.')}else{f='ITR-2';if(tp=='huf')R.push('HUFs cannot use ITR-1.');common.forEach(x=>R.push(x))}}
+   K.push('Directors and holders of unlisted shares cannot use ITR-1 or ITR-4.');K.push('ITR-1 and ITR-4 accept long-term gains on listed equity up to \u20b91.25 lakh only if there are no brought-forward losses.')}
+  else if(tp=='firm'){if(pre&&le){f='ITR-4';R.push('A resident firm (not an LLP) using presumptive taxation with income up to \u20b950 lakh can use ITR-4.')}else{f='ITR-5';R.push('Partnership firms file ITR-5.')}}
+  else if(tp=='llp'){f='ITR-5';R.push('LLPs file ITR-5, even with small income.')}
+  else if(tp=='aop'){f='ITR-5';R.push('AOPs and BOIs file ITR-5.')}
+  else if(tp=='co'){if(ck('if_s11')){f='ITR-7';R.push('Companies claiming exemption under section 11 file ITR-7.')}else{f='ITR-6';R.push('Companies file ITR-6.')}}
+  else{f='ITR-7';R.push('Trusts, institutions and political parties file ITR-7.')}
+  K.push('Check the due date for your form in the due dates calendar. Audit cases have a different date.');K.push('A return can be updated later using ITR-U within the allowed window.');
+  res.innerHTML=`<h3>Suggested form</h3><div class="big2" style="margin:.8rem 0">${D[f][0]}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${D[f][1]}</p><h3 style="font-size:1.05rem;margin:.6rem 0 .4rem">Why this form</h3>${R.map(x=>`<div class="rw"><span>${x}</span><b></b></div>`).join('')}<h3 style="font-size:1.05rem;margin:1.2rem 0 .4rem">Keep in mind</h3>${K.map(x=>`<div class="rw"><span>${x}</span><b></b></div>`).join('')}<a class="btn" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, the tool suggested '+D[f][0]+' for my return. I need help with filing.')}">Get help filing this return</a>`}
+ const p=q('itrform');p.addEventListener('input',calc);p.addEventListener('change',calc);calc()})();
+/* DOWNLOAD / SHARE FOR RESULTS */
+(function(){
+ const MAP={incometax:['tres','Income tax estimate, tax year 2026-27'],gst:['gres','GST calculation'],gstlate:['lt_res','GST late fee and interest'],tds:['td_res','TDS calculation, FY 2026-27'],itrform:['if_res','ITR form suggestion']};
+ const clean=s=>String(s).replace(/\u20b9\s?/g,'Rs. ').replace(/[\u2013\u2014]/g,'-').replace(/\u2192/g,'->').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+ const vis=(el,root)=>{for(let e=el;e&&e!==root;e=e.parentElement){if(e.classList&&e.classList.contains('hide'))return false;if(e.style&&e.style.display==='none')return false}return true};
+ const money=v=>'\u20b9'+Number(v).toLocaleString('en-IN');
+ function collect(pid){const [rid,title]=MAP[pid],panel=document.getElementById(pid),rs=document.getElementById(rid),ins=[],res=[];
+  panel.querySelectorAll('.card label').forEach(l=>{if(!vis(l,panel))return;const i=l.querySelector('input,select');if(!i)return;let lab=[...l.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();if(!lab)lab=l.textContent.trim();let v;
+   if(i.type=='checkbox'){if(!i.checked)return;v='Yes'}else if(i.tagName=='SELECT')v=i.options[i.selectedIndex].text;else{v=i.value;if(v===''||v==='0')return;if(i.type=='number'&&(/\u20b9/.test(lab)||+v>=1000))v=money(v)}
+   ins.push([lab.replace(/\s*\(\u20b9\)/,''),v])});
+  [...rs.children].forEach(c=>{if(c.tagName=='H3')res.push({h:c.textContent});else if(c.classList.contains('big2'))res.push({big:c.textContent});else if(c.tagName=='P')res.push({p:c.textContent});else if(c.classList.contains('rw')){const s=c.querySelector('span'),b=c.querySelector('b');res.push({r:[s?s.textContent:'',b?b.textContent:'',b&&+getComputedStyle(b).fontWeight>=600]})}else if(c.classList.contains('sc2')){const s=c.querySelector('span'),b=c.querySelector('b');res.push({r:[s?s.textContent.replace('Lowest',' (lowest)'):'',b?b.textContent:'',false]})}});
+  return{title,ins,res}}
+ function pdf(d){const W=595,H=842,M=48,pages=[],date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});let cur,y;
+  const esc=s=>clean(s).replace(/[^\x20-\x7E]/g,'?').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  const cw=c=>/[0-9]/.test(c)?556:' ,.:/-'.includes(c)?278:/[A-Z]/.test(c)?667:/[a-z]/.test(c)?500:556,tw=(s,z,b)=>[...clean(s)].reduce((a,c)=>a+cw(c),0)*z/1000*(b?1.08:1);
+  const wrap=(s,z,max,b)=>{const o=[];let l='';for(const w of clean(s).split(' ')){const t=l?l+' '+w:w;if(tw(t,z,b)>max&&l){o.push(l);l=w}else l=t}if(l)o.push(l);return o.length?o:['']};
+  const col=c=>c.join(' '),T=(x,yy,s,z,b,c)=>cur.push(`BT /F${b?2:1} ${z} Tf ${col(c||[.1,.15,.25])} rg ${x.toFixed(1)} ${yy.toFixed(1)} Td (${esc(s)}) Tj ET`),Rc=(x,yy,w,h,c)=>cur.push(`${col(c)} rg ${x} ${yy} ${w} ${h} re f`),Ln=(x1,y1,x2,y2,c)=>cur.push(`${col(c)} RG 0.6 w ${x1} ${y1} m ${x2} ${y2} l S`);
+  const np=first=>{cur=[];pages.push(cur);if(first){Rc(0,H-92,W,92,[.04,.08,.15]);T(M,H-48,'KNOWZA',26,1,[1,1,1]);T(M,H-68,'and Company',11,0,[.62,.75,.9]);T(W-M-tw(date,9),H-48,date,9,0,[.78,.86,.95]);T(W-M-tw('Estimate',9),H-62,'Estimate',9,0,[.78,.86,.95]);y=H-92-34}else y=H-M-6;
+   Ln(M,50,W-M,50,[.8,.84,.9]);T(M,38,'Estimate for planning only. This is not tax or legal advice. Please verify before relying on it.',7.5,0,[.4,.45,.55]);T(M,27,'Knowza and Company | 65A, Lane no. 7, Pratap Nagar, Mayur Vihar, Phase-1, Delhi - 110091 | +91 92208 48705 | contactadvocateimran@gmail.com',6.8,0,[.4,.45,.55])};
+  const need=h=>{if(y-h<66)np(false)};
+  np(true);T(M,y,d.title,17,1,[.04,.08,.15]);y-=26;
+  const sec=n=>{need(40);y-=6;T(M,y,n,11,1,[.23,.47,.74]);y-=5;Ln(M,y,W-M,y,[.8,.86,.93]);y-=15};
+  if(d.ins.length){sec('Details entered');d.ins.forEach(r=>{const ls=wrap(r[0],9.5,300);const vs=wrap(r[1],9.5,W-M*2-320);const n=Math.max(ls.length,vs.length);need(n*13+4);ls.forEach((s,i)=>T(M,y-i*13,s,9.5,0,[.3,.36,.46]));vs.forEach((s,i)=>T(W-M-tw(s,9.5),y-i*13,s,9.5,0,[.1,.15,.25]));y-=n*13+4})}
+  sec('Result');
+  d.res.forEach(o=>{if(o.h){need(30);y-=4;T(M,y,o.h,11,1,[.1,.15,.25]);y-=18}else if(o.big){need(40);T(M,y-4,o.big,22,1,[.12,.36,.66]);y-=34}else if(o.p){wrap(o.p,9.5,W-M*2).forEach(s=>{need(14);T(M,y,s,9.5,0,[.3,.36,.46]);y-=13});y-=4}else if(o.r){const ls=wrap(o.r[0],9.5,o.r[1]?300:W-M*2,o.r[2]);const vs=o.r[1]?wrap(o.r[1],9.5,W-M*2-320,o.r[2]):[];const n=Math.max(ls.length,vs.length);need(n*13+4);ls.forEach((s,i)=>T(M,y-i*13,s,9.5,o.r[2],[.3,.36,.46]));vs.forEach((s,i)=>T(W-M-tw(s,9.5,o.r[2]),y-i*13,s,9.5,o.r[2],[.1,.15,.25]));y-=n*13;Ln(M,y-2,W-M,y-2,[.9,.92,.95]);y-=11}});
+  const ob=[];const add=s=>ob.push(s);add('<</Type/Catalog/Pages 2 0 R>>');add('');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');const kids=[];
+  pages.forEach(p=>{const s=p.join('\n');add(`<</Length ${s.length}>>\nstream\n${s}\nendstream`);const c=ob.length;add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${c} 0 R>>`);kids.push(ob.length+' 0 R')});
+  ob[1]=`<</Type/Pages/Kids[${kids.join(' ')}]/Count ${kids.length}>>`;let o='%PDF-1.4\n';const off=[];ob.forEach((s,i)=>{off.push(o.length);o+=`${i+1} 0 obj\n${s}\nendobj\n`});const xr=o.length;
+  o+=`xref\n0 ${ob.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${ob.length+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
+  const u=new Uint8Array(o.length);for(let i=0;i<o.length;i++)u[i]=o.charCodeAt(i)&255;return new Blob([u],{type:'application/pdf'})}
+ window.__kzpdf=pdf;window.__kzcollect=collect;
+ const text=d=>clean('Knowza and Company - '+d.title)+'\n'+d.ins.map(r=>clean(r[0])+': '+clean(r[1])).join('\n')+'\n---\n'+d.res.map(o=>o.h?clean(o.h):o.big?clean(o.big):o.p?clean(o.p):o.r?clean(o.r[0])+(o.r[1]?': '+clean(o.r[1]):''):'').filter(Boolean).join('\n')+'\n(Estimate only. Knowza and Company, +91 92208 48705)';
+ Object.keys(MAP).forEach(pid=>{const rs=document.getElementById(MAP[pid][0]);if(!rs)return;const w=document.createElement('div');w.className='rsw';rs.parentNode.insertBefore(w,rs);w.appendChild(rs);
+  const bar=document.createElement('div');bar.className='act';bar.innerHTML='<button type="button" class="btn o a1">Download PDF</button><button type="button" class="btn o a2">Share</button><button type="button" class="btn o a3">WhatsApp</button>';w.appendChild(bar);
+  const bs=[...bar.querySelectorAll('button')],upd=()=>{const on=!!rs.querySelector('.rw,.big2');bs.forEach(b=>b.disabled=!on)};new MutationObserver(upd).observe(rs,{childList:true,subtree:true});upd();
+  const fname=()=>'knowza-'+pid+'-'+new Date().toISOString().slice(0,10)+'.pdf';
+  bs[0].onclick=()=>{const d=collect(pid),b=pdf(d),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+  bs[1].onclick=async()=>{const d=collect(pid),b=pdf(d),f=new File([b],fname(),{type:'application/pdf'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:d.title,text:'Estimate from Knowza and Company'});else if(navigator.share)await navigator.share({title:d.title,text:text(d)});else bs[0].click()}catch(e){}};
+  bs[2].onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(text(collect(pid))),'_blank','noopener')})})();
