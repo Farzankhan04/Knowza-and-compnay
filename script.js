@@ -52,3 +52,13 @@ set(r.getAttribute('data-theme')==='light');
 b.onclick=()=>{const l=r.getAttribute('data-theme')!=='light';set(l);try{localStorage.setItem('kz-theme',l?'light':'dark')}catch(e){}}})();
 
 if(P=='index.html'){try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0)}
+
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(function(){const b=document.querySelector('.inst');if(!b)return;let ev=null;const std=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(std)return;
+ const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent))b.hidden=false;
+ b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true}else toast('Tap the Share button, then "Add to Home Screen".')};
+ addEventListener('appinstalled',()=>{b.hidden=true})})();
+(function(){const l=[...document.querySelectorAll('.jl a')];if(!l.length||!('IntersectionObserver' in window))return;const m={};l.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)m[a.getAttribute('href')]=t});
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){l.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}}),{rootMargin:'-30% 0px -60% 0px'});Object.values(m).forEach(t=>o.observe(t))})();
