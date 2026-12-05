@@ -203,3 +203,31 @@ dd();
   bs[0].onclick=async()=>{const d=collect(pid),b=await pdf(d),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
   bs[1].onclick=async()=>{const d=collect(pid),b=await pdf(d),f=new File([b],fname(),{type:'application/pdf'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:d.title,text:'Estimate from Knowza and Company'});else if(navigator.share)await navigator.share({title:d.title,text:text(d)});else bs[0].click()}catch(e){}};
   bs[2].onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(text(collect(pid))),'_blank','noopener')})})();
+
+/* GST INVOICE MAKER (public) */
+(function(){const q=id=>document.getElementById(id),K=window.KZ,rows=q('iv_rows');if(!rows||!K)return;
+ q('iv_dt').value=K.today();
+ function add(){const r=document.createElement('div');r.className='ivr';r.innerHTML='<label class="d">Description<input class="a" maxlength="100" autocomplete="off"></label><label>HSN / SAC<input class="b" maxlength="8" inputmode="numeric"></label><label>Qty<input class="c" type="number" min="0" step="any" value="1" inputmode="decimal"></label><label>Rate (&#8377;)<input class="e" type="number" min="0" inputmode="decimal" placeholder="0"></label><label>GST<select class="f"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option><option value="40">40%</option></select></label><button type="button" class="x" aria-label="Remove item">&times;</button>';rows.appendChild(r);r.querySelector('.x').onclick=()=>{r.remove();upd()};upd();return r}
+ const items=()=>[...rows.querySelectorAll('.ivr')].map(r=>({d:r.querySelector('.a').value.trim(),h:r.querySelector('.b').value.trim(),q:+r.querySelector('.c').value||0,r:+r.querySelector('.e').value||0,g:+r.querySelector('.f').value||0}));
+ function calc(){const it=items(),inn=q('iv_ps').value=='in';let sub=0,tax=0;const by={};it.forEach(i=>{const v=i.q*i.r,t=v*i.g/100;sub+=v;tax+=t;if(i.g)by[i.g]=(by[i.g]||0)+t});return{it,inn,sub,tax,tot:sub+tax,by}}
+ function upd(){rows.querySelectorAll('.x').forEach(b=>b.disabled=rows.children.length<2);const m=calc(),out=q('iv_res'),R=n=>'\u20b9'+K.fmt(Math.round(n*100)/100);
+  if(!m.sub){out.innerHTML='<h3>Invoice total</h3><p style="margin-top:1rem;color:#8ea3bb">Add items with a quantity and rate to see the invoice total.</p>';return}
+  const lines=Object.keys(m.by).map(g=>m.inn?`<div class="rw"><span>CGST @ ${g/2}%</span><b style="font-weight:400">${R(m.by[g]/2)}</b></div><div class="rw"><span>SGST @ ${g/2}%</span><b style="font-weight:400">${R(m.by[g]/2)}</b></div>`:`<div class="rw"><span>IGST @ ${g}%</span><b style="font-weight:400">${R(m.by[g])}</b></div>`).join('');
+  out.innerHTML=`<h3>Invoice total</h3><div class="big2" style="margin:.8rem 0">${R(m.tot)}</div><div class="rw"><span>Taxable value</span><b style="font-weight:400">${R(m.sub)}</b></div>${lines}<div class="rw"><span>Total</span><b>${R(m.tot)}</b></div>`}
+ q('iv_add').onclick=()=>add().querySelector('.a').focus();q('invoice').addEventListener('input',upd);q('invoice').addEventListener('change',upd);add();
+ function spec(){const sn=q('iv_sn').value.trim(),bn=q('iv_bn').value.trim(),m=calc(),it=m.it.filter(i=>i.d||i.r);
+  if(!sn||!bn||!it.length||it.some(i=>!i.d||i.r<=0||i.q<=0)){alert('Please fill the seller name, buyer name, and a description, quantity and rate for every item.');return null}
+  const sg=q('iv_sg').value.trim().toUpperCase(),bg=q('iv_bg').value.trim().toUpperCase(),re=/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z]$/;
+  if((sg&&!re.test(sg))||(bg&&!re.test(bg))){alert('A GSTIN does not look right. Please check it or leave it blank.');return null}
+  const all=sn+bn+q('iv_sa').value+q('iv_ba').value+q('iv_nt').value+it.map(i=>i.d).join('');if(/[^\x00-\xFF\u20b9\u2013\u2014\u2018\u2019\u201c\u201d]/.test(all)){alert('Please use English letters only. The PDF cannot show other scripts.');return null}
+  const tot=[['Taxable value',K.rs(m.sub)]];Object.keys(m.by).forEach(g=>{if(m.inn)tot.push(['CGST @ '+g/2+'%',K.rs(m.by[g]/2)],['SGST @ '+g/2+'%',K.rs(m.by[g]/2)]);else tot.push(['IGST @ '+g+'%',K.rs(m.by[g])])});
+  const no=q('iv_no').value.trim()||'INV-001';
+  return{no,brand:false,seller:sn,sellerSub:[sg?'GSTIN: '+sg:'',q('iv_sa').value.replace(/\s+/g,' ').trim()].filter(Boolean).join('  |  '),title:m.tax?'TAX INVOICE':'INVOICE',meta:[['Invoice No.',no],['Date',K.long(q('iv_dt').value)],['Place of supply',m.inn?'Within the state':'Another state']],
+   blocks:[{h:'Billed to',lines:[bn,q('iv_ba').value.trim(),bg?'GSTIN: '+bg:'']}],
+   table:{cols:[{h:'No.',w:26},{h:'Description',w:157},{h:'HSN/SAC',w:56},{h:'Qty',w:36,a:'r'},{h:'Rate',w:66,a:'r'},{h:'GST',w:38,a:'r'},{h:'Amount',w:104,a:'r'}],rows:it.map((x,i)=>[i+1,x.d,x.h||'-',String(x.q),K.fmt(x.r),x.g+'%',K.fmt(x.q*x.r)])},
+   totals:tot,band:['TOTAL',K.rs(m.tot)],words:K.words(m.tot),sections:[{h:'Notes',t:q('iv_nt').value}],sign:['Authorised signatory',sn],
+   footer:['Created with the free GST invoice tool of Knowza and Company (+91 92208 48705).','This is a computer-generated invoice. Please verify GST rates and codes before use.']}}
+ const nm=s=>'Invoice-'+s.no.replace(/[^A-Za-z0-9]+/g,'-')+'.pdf';
+ q('iv_dl').onclick=async()=>{const s=spec();if(!s)return;try{await K.save(await K.build(s),nm(s))}catch(e){alert('Could not create the PDF. Please try again.')}};
+ q('iv_sh').onclick=async()=>{const s=spec();if(!s)return;try{if(!(await K.save(await K.build(s),nm(s),true)))alert('Sharing files is not supported here. Please use Download PDF.')}catch(e){}};
+ window.__iv={spec,build:K.build}})();

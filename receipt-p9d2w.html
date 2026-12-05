@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment receipt maker</title><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f3f6fa"><link rel="icon" href="favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500..700&family=Cormorant+Garamond:ital,wght@1,500&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=16">
+<style>html,body{background:#f3f6fa!important;color:#26364a}body{animation:none;padding:0}
+.qp{max-width:780px;margin:0 auto;padding:22px 16px 60px}.qh{display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem}.qh img{height:46px;width:auto;background:#0c1626;border-radius:10px;padding:5px 7px}.qh b{display:block;font:600 1.35rem var(--f);color:#0c1626}.qh small{color:#566a82}
+.qp .card{background:#fff;border-radius:20px;padding:1.4rem;box-shadow:0 30px 60px -40px rgba(12,22,38,.4);margin-bottom:1.2rem}.qp h2{font-size:1.3rem;color:#0c1626;margin-bottom:.8rem}
+.row{display:grid;grid-template-columns:1fr 160px 44px;gap:.7rem;align-items:end;margin-bottom:.8rem}.x{height:46px;border-radius:10px;border:1px solid #cdd8e4;background:#fff;font-size:1.5rem;line-height:1;cursor:pointer;color:#566a82}.x:disabled{opacity:.35;cursor:default}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:1.2rem 0 .4rem;padding-top:1rem;border-top:1px solid #e1e8f0;font:500 1.5rem var(--f);color:#0c1626}.tot small{font:400 .85rem var(--s);color:#566a82}
+.qa{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}.qa .btn.o{color:#0c1626;box-shadow:inset 0 0 0 1px #3b78bd}.err{color:#b3261e;margin-top:.8rem;min-height:1.2em}
+.qp label{display:block;font-size:.9rem;color:#3c4e64}.qp details{border:0;padding:0;margin-top:1rem}.qp summary{color:#3b78bd;cursor:pointer;font:500 1rem var(--s);padding:.4rem 0}
+@media(max-width:560px){.row{grid-template-columns:1fr 112px 42px}}.row.i3{grid-template-columns:1fr 92px 130px 44px}@media(max-width:560px){.row.i3{grid-template-columns:1fr 1fr 42px}.row.i3>label:first-child{grid-column:1/-1}}.cl{display:none;margin-top:1rem}</style></head><body>
+<main class="qp"><div class="qh"><img src="logo-sm.png" alt=""><div><b>Payment receipt maker</b><small>Private page for Knowza and Company. Do not share this link.</small></div></div>
+<div class="card"><h2>1. Payment received</h2><label>Received from (client name)<input id="cn" maxlength="80" autocomplete="off" placeholder="e.g. Rahul Sharma"></label>
+<div class="g2" style="margin-top:1rem"><label>Amount received (&#8377;)<input id="am" type="number" min="0" inputmode="decimal" placeholder="0"></label><label>Payment mode<select id="md"><option>UPI</option><option>Cash</option><option>Bank transfer (NEFT / IMPS / RTGS)</option><option>Cheque</option><option>Card</option><option>Other</option></select></label></div>
+<label style="margin-top:1rem">Towards (service or invoice number)<input id="tw" maxlength="150" placeholder="e.g. GST registration fees, Invoice KI-2026-0003"></label>
+<label style="margin-top:1rem">Reference (UPI transaction ID, cheque number etc.)<input id="rf" maxlength="60" placeholder="optional"></label>
+<div class="tot"><span>Received now</span><span id="tt">&#8377;0</span></div><small style="color:#566a82" id="ts"></small></div>
+<div class="card"><h2>2. Details</h2><div class="g2"><label>Receipt number<input id="qn" maxlength="30"></label><label>Date of payment<input id="qd" type="date"></label></div>
+<div class="g2" style="margin-top:1rem"><label>Total fee agreed (&#8377;, optional)<input id="tf" type="number" min="0" inputmode="decimal" placeholder="0"></label><label>Received earlier (&#8377;, optional)<input id="pr" type="number" min="0" inputmode="decimal" placeholder="0"></label></div>
+<label style="margin-top:1rem">Notes<textarea id="nt" rows="2" maxlength="300"></textarea></label>
+<div class="qa"><button type="button" class="btn" id="dl">Download PDF</button><button type="button" class="btn o" id="sh">Share PDF</button><button type="button" class="btn o" id="cl">Clear all</button></div><p class="err" id="er" role="alert"></p><p class="nt">Use English letters only. The receipt number goes up by one each time you download a PDF on this device. If you fill the total fee, the balance due is shown on the receipt.</p></div></main>
+<script src="kzdoc.js?v=22"></script><script>
+(function(){const $=id=>document.getElementById(id),K=window.KZ,N=id=>+$(id).value||0;
+function sync(){$('tt').textContent='\u20b9'+K.fmt(N('am'));const tf=N('tf');$('ts').textContent=tf?'Balance due \u20b9'+K.fmt(Math.max(0,tf-N('pr')-N('am'))):''}
+document.addEventListener('input',sync);
+function reset(){['cn','am','tw','rf','tf','pr','nt'].forEach(i=>$(i).value='');$('qd').value=K.today();$('qn').value=K.next('kzp','KR');$('er').textContent='';sync()}reset();$('cl').onclick=reset;
+function spec(){const er=$('er');er.textContent='';const cl=$('cn').value.trim(),am=N('am');
+ if(!cl){er.textContent='Please enter the client name.';return null}if(am<=0){er.textContent='Please enter the amount received.';return null}
+ const all=cl+$('tw').value+$('rf').value+$('nt').value;if(/[^\x00-\xFF\u20b9\u2013\u2014\u2018\u2019\u201c\u201d]/.test(all)){er.textContent='Please use English letters only. The PDF cannot show other scripts.';return null}
+ const no=$('qn').value.trim()||K.next('kzp','KR'),tf=N('tf'),pr=N('pr'),bal=Math.max(0,tf-pr-am),md=$('md').value;
+ const tot=[];if(tf)tot.push(['Total fee agreed',K.rs(tf)]);if(pr)tot.push(['Received earlier',K.rs(pr)]);
+ return{no,brand:true,title:'PAYMENT RECEIPT',meta:[['Receipt No.',no],['Date',K.long($('qd').value)]],
+  blocks:[{h:'Received from',lines:[cl]},{h:'Payment details',lines:['Mode: '+md,$('rf').value.trim()?'Reference: '+$('rf').value.trim():'']}],
+  table:{cols:[{h:'No.',w:34},{h:'Towards',w:361},{h:'Amount (Rs.)',w:100,a:'r'}],rows:[[1,$('tw').value.trim()||'Professional fees',K.fmt(am)]]},
+  totals:tot,band:['RECEIVED NOW',K.rs(am)],totals2:tf?[['Balance due',K.rs(bal),1]]:[],words:K.words(am),sections:[{h:'Notes',t:$('nt').value}],thanks:'Received with thanks.',sign:['For Knowza and Company','Advocate Imran Khan'],
+  footer:['Knowza and Company | 65A, Lane no. 7, Pratap Nagar, Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 | contactadvocateimran@gmail.com | This is a computer-generated receipt.']}}
+const fname=s=>'Receipt-'+$('cn').value.trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)+'-'+s.no.replace(/[^A-Za-z0-9]+/g,'-')+'.pdf';
+const bump=s=>{if(s.no===K.next('kzp','KR')){K.bump('kzp');$('qn').value=K.next('kzp','KR')}};
+$('dl').onclick=async()=>{const s=spec();if(!s)return;$('dl').disabled=true;try{await K.save(await K.build(s),fname(s));bump(s)}catch(e){$('er').textContent='Could not create the PDF. Please try again.'}$('dl').disabled=false};
+$('sh').onclick=async()=>{const s=spec();if(!s)return;try{if(await K.save(await K.build(s),fname(s),true))bump(s);else $('er').textContent='Sharing files is not supported here. Please use Download PDF.'}catch(e){}};
+window.__t={spec,build:K.build}})();
+</script></body></html>
