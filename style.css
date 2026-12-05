@@ -209,3 +209,5 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;back
 .act .btn{padding:.62rem 1.05rem;font-size:.88rem;color:#0c1626;box-shadow:inset 0 0 0 1px #3b78bd;background:none}.act .btn:hover{background:#3b78bd;color:#fff;box-shadow:none}.act .btn:disabled{opacity:.4;pointer-events:none}
 .ckg{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .9rem}.ckg .chk{margin:.35rem 0;font-size:.92rem;line-height:1.35;align-items:flex-start}.ckg .chk input{margin-top:.2rem}
 @media(max-width:900px){.rsw{position:static}.ckg{grid-template-columns:1fr}}
+
+.credit{margin:0 0 1.4rem;text-align:center;color:#6d829b;font-size:.85rem;letter-spacing:.04em}
