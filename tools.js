@@ -93,28 +93,29 @@ dd();
 /* TDS RATE CALCULATOR (FY 2026-27, residents) */
 (function(){const q=id=>document.getElementById(id),RR=n=>'\u20b9'+Math.round(n).toLocaleString('en-IN');
  const G=['Contractors and professionals','Rent and property','Commission and business benefits','Interest, dividend and funds','Payments to partners','Purchases, e-commerce and others'];
+ const FM='Form 140 (earlier 26Q)',F141='Form 141 (earlier 26QB, 26QC, 26QD)';
  const L=[
- ['c',0,'194C','Contractor, sub-contractor, job work, manpower supply','393(1) Table 6(i)',{i:1,o:2},{t:'c',s:3e4,a:1e5},'26Q'],
- ['jp',0,'194J','Professional fees, director fees, royalty, non-compete fees','393(1) Table 6(iii)',10,{t:'a',a:5e4},'26Q'],
- ['jt',0,'194J','Technical services, call centre, film royalty','393(1) Table 6(iii)',2,{t:'a',a:5e4},'26Q'],
- ['m',0,'194M','Contractor or professional paid by an individual or HUF not under audit','',2,{t:'a',a:5e6},'26QD'],
- ['i2',1,'194-I(b)','Rent of land, building or furniture','393(1) Table 2(ii)',10,{t:'m',a:5e4},'26Q'],
- ['i1',1,'194-I(a)','Rent of plant, machinery or equipment','393(1) Table 2(ii)',2,{t:'m',a:5e4},'26Q'],
- ['ib',1,'194-IB','Rent paid by an individual or HUF not under audit','',2,{t:'m',a:5e4},'26QC'],
- ['ia',1,'194-IA','Purchase of immovable property (not agricultural land)','393(1) Table 3(i)',1,{t:'s',a:5e6,ge:1},'26QB'],
- ['h',2,'194H','Commission or brokerage (not insurance)','393(1) Table 1(ii)',2,{t:'a',a:2e4},'26Q'],
- ['r',2,'194R','Business benefit or perquisite (gifts, free trips etc.)','',10,{t:'a',a:2e4},'26Q'],
- ['aB',3,'194A','Interest from a bank, co-operative bank or post office','393(1) Table 5(ii)',10,{t:'a',a:5e4},'26Q'],
- ['aS',3,'194A','Bank or post office interest, payee is a senior citizen','393(1) Table 5(ii)',10,{t:'a',a:1e5},'26Q'],
- ['aO',3,'194A','Interest from other payers (not a bank)','393(1) Table 5(iii)',10,{t:'a',a:1e4},'26Q'],
- ['d',3,'194','Dividend','',10,{t:'a',a:1e4},'26Q'],
- ['k',3,'194K','Income from mutual fund units','',10,{t:'a',a:1e4},'26Q'],
- ['t',4,'194T','Salary, remuneration, bonus, commission or interest paid to a partner','393(3) Table 7',10,{t:'a',a:2e4},'26Q'],
- ['q',5,'194Q','Purchase of goods (on the amount above \u20b950 lakh in a year)','',.1,{t:'x',a:5e6},'26Q'],
- ['o',5,'194O','E-commerce operator paying a seller (limit applies to individual or HUF sellers)','',.1,{t:'a',a:5e5},'26Q'],
- ['s',5,'194S','Transfer of virtual digital assets (crypto)','',1,{t:'a',a:5e4},'26Q'],
- ['b',5,'194B','Winnings from lottery, crossword or card games','',30,{t:'s',a:1e4},'26Q']];
- const sel=q('td_s');G.forEach((g,gi)=>{const og=document.createElement('optgroup');og.label=g;L.filter(x=>x[1]==gi).forEach(x=>{const o=new Option(x[2]+'  '+x[3],x[0]);og.appendChild(o)});sel.appendChild(og)});
+ ['c',0,'194C','Contractor, sub-contractor, job work, manpower supply','Section 393(1), Table Sl. 6(i)',{i:1,o:2},{t:'c',s:3e4,a:1e5},FM,'1023 (individual or HUF) or 1024 (others)'],
+ ['jp',0,'194J','Professional fees, director fees, royalty, non-compete fees','Section 393(1), Table Sl. 6(iii)',10,{t:'a',a:5e4},FM,'1027'],
+ ['jt',0,'194J','Technical services, call centre, film royalty','Section 393(1), Table Sl. 6(iii)',2,{t:'a',a:5e4},FM,'1026'],
+ ['m',0,'194M','Contractor or professional paid by an individual or HUF not under audit','Section 393',2,{t:'a',a:5e6},F141,''],
+ ['i2',1,'194-I(b)','Rent of land, building or furniture','Section 393(1), Table Sl. 2(ii)',10,{t:'m',a:5e4},FM,'1009'],
+ ['i1',1,'194-I(a)','Rent of plant, machinery or equipment','Section 393(1), Table Sl. 2(ii)',2,{t:'m',a:5e4},FM,'1008'],
+ ['ib',1,'194-IB','Rent paid by an individual or HUF not under audit','Section 393',2,{t:'m',a:5e4},F141,''],
+ ['ia',1,'194-IA','Purchase of immovable property (not agricultural land)','Section 393(1), Table Sl. 3(i)',1,{t:'s',a:5e6,ge:1},F141,''],
+ ['h',2,'194H','Commission or brokerage (not insurance)','Section 393(1), Table Sl. 1(ii)',2,{t:'a',a:2e4},FM,'1006'],
+ ['r',2,'194R','Business benefit or perquisite (gifts, free trips etc.)','Section 393',10,{t:'a',a:2e4},FM,''],
+ ['aB',3,'194A','Interest from a bank, co-operative bank or post office','Section 393(1), Table Sl. 5',10,{t:'a',a:5e4},FM,''],
+ ['aS',3,'194A','Bank or post office interest, payee is a senior citizen','Section 393(1), Table Sl. 5',10,{t:'a',a:1e5},FM,''],
+ ['aO',3,'194A','Interest paid by a company, firm or NBFC (not a bank)','Section 393(1), Table Sl. 5',10,{t:'a',a:1e4},FM,'1022'],
+ ['d',3,'194','Dividend','Section 393',10,{t:'a',a:1e4},FM,''],
+ ['k',3,'194K','Income from mutual fund units','Section 393',10,{t:'a',a:1e4},FM,''],
+ ['t',4,'194T','Salary, remuneration, bonus, commission or interest paid to a partner','Section 393(3), Table Sl. 7',10,{t:'a',a:2e4},FM,'1067'],
+ ['q',5,'194Q','Purchase of goods (on the amount above \u20b950 lakh in a year)','Section 393',.1,{t:'x',a:5e6},FM,'1031'],
+ ['o',5,'194O','E-commerce operator paying a seller (limit applies to individual or HUF sellers)','Section 393',.1,{t:'a',a:5e5},FM,''],
+ ['s',5,'194S','Transfer of virtual digital assets (crypto)','Section 393',1,{t:'a',a:5e4},FM,''],
+ ['b',5,'194B','Winnings from lottery, crossword or card games','Section 393',30,{t:'s',a:1e4},FM,'']];
+ const sel=q('td_s');G.forEach((g,gi)=>{const og=document.createElement('optgroup');og.label=g;L.filter(x=>x[1]==gi).forEach(x=>{const o=new Option(x[3]+'  ('+x[4].replace('Section ','')+')',x[0]);og.appendChild(o)});sel.appendChild(og)});
  const N=id=>+q(id).value||0,tl=(d,id)=>{const e=q(id);return e};
  function calc(){const x=L.find(r=>r[0]==sel.value),out=q('td_res'),a=N('td_a');q('td_pw').style.display=x[0]=='c'?'block':'none';q('td_mw').style.display=x[5]&&x[6].t=='m'?'block':'none';
   if(!a){out.innerHTML='<h3>Your result</h3><p style="margin-top:1rem;color:#8ea3bb">Choose the payment type and enter the amount to see the TDS rate and amount.</p>';return}
@@ -127,10 +128,10 @@ dd();
   else if(th.t=='s'){applies=th.ge?a>=th.a:a>th.a}
   else if(th.t=='x'){applies=tot>th.a;base=prior>=th.a?a:Math.max(0,tot-th.a)}
   const tds=applies?base*rate/100:0,lim=th.t=='c'?RR(th.s)+' a payment or '+RR(th.a)+' a year':th.t=='m'?RR(th.a)+' a month':th.t=='s'?RR(th.a)+' (single payment)':RR(th.a)+' a year';
-  const ref=x[4]?'Income-tax Act, 2025: section '+x[4]:'Income-tax Act, 2025: section 393 (TDS table)';
-  const rows=[['Section (old numbering)',x[2]],['Rate applied',rate+'%'+(noPan?' (no PAN)':'')],['Limit for TDS',lim],['TDS applies?',applies?'Yes':'No, below the limit'],applies&&base!=a?['Amount TDS is calculated on',RR(base)]:0,['TDS to deduct now',RR(tds),1],['Net amount payable to the payee',RR(a-tds),1]];
-  const due=applies?'<div class="rw"><span>Deposit the TDS by</span><b style="font-weight:400">7th of the next month (30 April for March)</b></div><div class="rw"><span>Reported in</span><b style="font-weight:400">Form '+x[7]+'</b></div>':'';
-  out.innerHTML=`<h3>${x[3]}</h3><div class="big2" style="margin:.8rem 0">${RR(tds)}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${applies?(rate+'% TDS on '+RR(base)+'.'):'No TDS is required on this payment at the current limits.'} ${why}</p>${rows.filter(r=>r).map(r=>`<div class="rw"><span>${r[0]}</span><b style="font-weight:${r[2]?600:400}">${r[1]}</b></div>`).join('')}${due}<div class="rw"><span>${ref}</span><b></b></div><a class="btn" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I need help with TDS (section '+x[2]+') compliance and returns.')}">Get help with TDS returns</a>`}
+  
+  const rows=[['Section (Income-tax Act, 2025)',x[4]],x[8]?['Payment code on the challan',x[8]]:0,['Rate applied',rate+'%'+(noPan?' (no PAN)':'')],['Limit for TDS',lim],['TDS applies?',applies?'Yes':'No, below the limit'],applies&&base!=a?['Amount TDS is calculated on',RR(base)]:0,['TDS to deduct now',RR(tds),1],['Net amount payable to the payee',RR(a-tds),1],['Earlier section number, for reference',x[2]]];
+  const due=applies?'<div class="rw"><span>Deposit the TDS by</span><b style="font-weight:400">7th of the next month (30 April for March)</b></div><div class="rw"><span>Reported in</span><b style="font-weight:400">'+x[7]+'</b></div>':'';
+  out.innerHTML=`<h3>${x[3]}</h3><div class="big2" style="margin:.8rem 0">${RR(tds)}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${applies?(rate+'% TDS on '+RR(base)+'.'):'No TDS is required on this payment at the current limits.'} ${why}</p>${rows.filter(r=>r).map(r=>`<div class="rw"><span>${r[0]}</span><b style="font-weight:${r[2]?600:400}">${r[1]}</b></div>`).join('')}${due}<a class="btn" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I need help with TDS ('+x[4]+') compliance and returns.')}">Get help with TDS returns</a>`}
  const p=q('tds');p.addEventListener('input',calc);p.addEventListener('change',calc);calc()})();
 /* WHICH ITR FORM */
 (function(){const q=id=>document.getElementById(id),ck=id=>{const e=q(id);return !!(e&&!e.closest('.hide')&&e.checked)};
@@ -163,21 +164,33 @@ dd();
    ins.push([lab.replace(/\s*\(\u20b9\)/,''),v])});
   [...rs.children].forEach(c=>{if(c.tagName=='H3')res.push({h:c.textContent});else if(c.classList.contains('big2'))res.push({big:c.textContent});else if(c.tagName=='P')res.push({p:c.textContent});else if(c.classList.contains('rw')){const s=c.querySelector('span'),b=c.querySelector('b');res.push({r:[s?s.textContent:'',b?b.textContent:'',b&&+getComputedStyle(b).fontWeight>=600]})}else if(c.classList.contains('sc2')){const s=c.querySelector('span'),b=c.querySelector('b');res.push({r:[s?s.textContent.replace('Lowest',' (lowest)'):'',b?b.textContent:'',false]})}});
   return{title,ins,res}}
- function pdf(d){const W=595,H=842,M=48,pages=[],date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});let cur,y;
+ async function kzHeader(){const W=1190,H=250,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ try{await Promise.all([document.fonts.load('600 54px Cinzel'),document.fonts.load('italic 500 30px "Cormorant Garamond"')])}catch(e){}
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#050912');g.addColorStop(1,'#10294d');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const r=x.createRadialGradient(W*.8,0,10,W*.8,0,420);r.addColorStop(0,'rgba(59,120,189,.35)');r.addColorStop(1,'rgba(59,120,189,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
+ const im=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='logo.png'});let lx=60;
+ if(im){const h=118,w=h*im.width/im.height;x.drawImage(im,60,36,w,h);lx=60+w+30}
+ const sp=(t,px,py,gap)=>{for(const ch of t){x.fillText(ch,px,py);px+=x.measureText(ch).width+gap}};
+ x.fillStyle='#ffffff';x.font='600 56px Cinzel, Cardo, Georgia, serif';sp('KNOWZA',lx,98,13);
+ x.fillStyle='#9db8d8';x.font='italic 500 32px "Cormorant Garamond", Georgia, serif';sp('and Company',lx+4,144,7);
+ x.fillStyle='#cfe4f6';x.font='italic 30px Georgia, serif';x.fillText('Taxes sorted. Business growing.',60,208);
+ x.textAlign='right';x.fillStyle='#dbe6f2';x.font='27px Arial, Helvetica, sans-serif';['65A, Lane no. 7, Pratap Nagar,','Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 (WhatsApp)','contactadvocateimran@gmail.com','Serving clients across India'].forEach((t,i)=>x.fillText(t,W-52,62+i*38));
+ const u=atob(c.toDataURL('image/jpeg',.93).split(',')[1]);return{bin:u,w:W,h:H}}
+ async function pdf(d){const hd=await kzHeader(),W=595,H=842,M=48,hh=W*hd.h/hd.w,pages=[],date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});let cur,y;
   const esc=s=>clean(s).replace(/[^\x20-\x7E]/g,'?').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
   const cw=c=>/[0-9]/.test(c)?556:' ,.:/-'.includes(c)?278:/[A-Z]/.test(c)?667:/[a-z]/.test(c)?500:556,tw=(s,z,b)=>[...clean(s)].reduce((a,c)=>a+cw(c),0)*z/1000*(b?1.08:1);
   const wrap=(s,z,max,b)=>{const o=[];let l='';for(const w of clean(s).split(' ')){const t=l?l+' '+w:w;if(tw(t,z,b)>max&&l){o.push(l);l=w}else l=t}if(l)o.push(l);return o.length?o:['']};
   const col=c=>c.join(' '),T=(x,yy,s,z,b,c)=>cur.push(`BT /F${b?2:1} ${z} Tf ${col(c||[.1,.15,.25])} rg ${x.toFixed(1)} ${yy.toFixed(1)} Td (${esc(s)}) Tj ET`),Rc=(x,yy,w,h,c)=>cur.push(`${col(c)} rg ${x} ${yy} ${w} ${h} re f`),Ln=(x1,y1,x2,y2,c)=>cur.push(`${col(c)} RG 0.6 w ${x1} ${y1} m ${x2} ${y2} l S`);
-  const np=first=>{cur=[];pages.push(cur);if(first){Rc(0,H-92,W,92,[.04,.08,.15]);T(M,H-48,'KNOWZA',26,1,[1,1,1]);T(M,H-68,'and Company',11,0,[.62,.75,.9]);T(W-M-tw(date,9),H-48,date,9,0,[.78,.86,.95]);T(W-M-tw('Estimate',9),H-62,'Estimate',9,0,[.78,.86,.95]);y=H-92-34}else y=H-M-6;
+  const np=first=>{cur=[];pages.push(cur);if(first){cur.push('q '+W+' 0 0 '+hh.toFixed(1)+' 0 '+(H-hh).toFixed(1)+' cm /Im1 Do Q');y=H-hh-34}else y=H-M-6;
    Ln(M,50,W-M,50,[.8,.84,.9]);T(M,38,'Estimate for planning only. This is not tax or legal advice. Please verify before relying on it.',7.5,0,[.4,.45,.55]);T(M,27,'Knowza and Company | 65A, Lane no. 7, Pratap Nagar, Mayur Vihar, Phase-1, Delhi - 110091 | +91 92208 48705 | contactadvocateimran@gmail.com',6.8,0,[.4,.45,.55])};
   const need=h=>{if(y-h<66)np(false)};
-  np(true);T(M,y,d.title,17,1,[.04,.08,.15]);y-=26;
+  np(true);T(M,y,d.title,17,1,[.04,.08,.15]);T(W-M-tw(date,9),y+2,date,9,0,[.4,.45,.55]);y-=26;
   const sec=n=>{need(40);y-=6;T(M,y,n,11,1,[.23,.47,.74]);y-=5;Ln(M,y,W-M,y,[.8,.86,.93]);y-=15};
   if(d.ins.length){sec('Details entered');d.ins.forEach(r=>{const ls=wrap(r[0],9.5,300);const vs=wrap(r[1],9.5,W-M*2-320);const n=Math.max(ls.length,vs.length);need(n*13+4);ls.forEach((s,i)=>T(M,y-i*13,s,9.5,0,[.3,.36,.46]));vs.forEach((s,i)=>T(W-M-tw(s,9.5),y-i*13,s,9.5,0,[.1,.15,.25]));y-=n*13+4})}
   sec('Result');
   d.res.forEach(o=>{if(o.h){need(30);y-=4;T(M,y,o.h,11,1,[.1,.15,.25]);y-=18}else if(o.big){need(40);T(M,y-4,o.big,22,1,[.12,.36,.66]);y-=34}else if(o.p){wrap(o.p,9.5,W-M*2).forEach(s=>{need(14);T(M,y,s,9.5,0,[.3,.36,.46]);y-=13});y-=4}else if(o.r){const ls=wrap(o.r[0],9.5,o.r[1]?300:W-M*2,o.r[2]);const vs=o.r[1]?wrap(o.r[1],9.5,W-M*2-320,o.r[2]):[];const n=Math.max(ls.length,vs.length);need(n*13+4);ls.forEach((s,i)=>T(M,y-i*13,s,9.5,o.r[2],[.3,.36,.46]));vs.forEach((s,i)=>T(W-M-tw(s,9.5,o.r[2]),y-i*13,s,9.5,o.r[2],[.1,.15,.25]));y-=n*13;Ln(M,y-2,W-M,y-2,[.9,.92,.95]);y-=11}});
-  const ob=[];const add=s=>ob.push(s);add('<</Type/Catalog/Pages 2 0 R>>');add('');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');const kids=[];
-  pages.forEach(p=>{const s=p.join('\n');add(`<</Length ${s.length}>>\nstream\n${s}\nendstream`);const c=ob.length;add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${c} 0 R>>`);kids.push(ob.length+' 0 R')});
+  const ob=[];const add=s=>ob.push(s);add('<</Type/Catalog/Pages 2 0 R>>');add('');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');add(`<</Type/XObject/Subtype/Image/Width ${hd.w}/Height ${hd.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${hd.bin.length}>>\nstream\n${hd.bin}\nendstream`);const kids=[];
+  pages.forEach(p=>{const s=p.join('\n');add(`<</Length ${s.length}>>\nstream\n${s}\nendstream`);const c=ob.length;add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>/XObject<</Im1 5 0 R>>>>/Contents ${c} 0 R>>`);kids.push(ob.length+' 0 R')});
   ob[1]=`<</Type/Pages/Kids[${kids.join(' ')}]/Count ${kids.length}>>`;let o='%PDF-1.4\n';const off=[];ob.forEach((s,i)=>{off.push(o.length);o+=`${i+1} 0 obj\n${s}\nendobj\n`});const xr=o.length;
   o+=`xref\n0 ${ob.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${ob.length+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
   const u=new Uint8Array(o.length);for(let i=0;i<o.length;i++)u[i]=o.charCodeAt(i)&255;return new Blob([u],{type:'application/pdf'})}
@@ -187,6 +200,6 @@ dd();
   const bar=document.createElement('div');bar.className='act';bar.innerHTML='<button type="button" class="btn o a1">Download PDF</button><button type="button" class="btn o a2">Share</button><button type="button" class="btn o a3">WhatsApp</button>';w.appendChild(bar);
   const bs=[...bar.querySelectorAll('button')],upd=()=>{const on=!!rs.querySelector('.rw,.big2');bs.forEach(b=>b.disabled=!on)};new MutationObserver(upd).observe(rs,{childList:true,subtree:true});upd();
   const fname=()=>'knowza-'+pid+'-'+new Date().toISOString().slice(0,10)+'.pdf';
-  bs[0].onclick=()=>{const d=collect(pid),b=pdf(d),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
-  bs[1].onclick=async()=>{const d=collect(pid),b=pdf(d),f=new File([b],fname(),{type:'application/pdf'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:d.title,text:'Estimate from Knowza and Company'});else if(navigator.share)await navigator.share({title:d.title,text:text(d)});else bs[0].click()}catch(e){}};
+  bs[0].onclick=async()=>{const d=collect(pid),b=await pdf(d),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+  bs[1].onclick=async()=>{const d=collect(pid),b=await pdf(d),f=new File([b],fname(),{type:'application/pdf'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:d.title,text:'Estimate from Knowza and Company'});else if(navigator.share)await navigator.share({title:d.title,text:text(d)});else bs[0].click()}catch(e){}};
   bs[2].onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(text(collect(pid))),'_blank','noopener')})})();
