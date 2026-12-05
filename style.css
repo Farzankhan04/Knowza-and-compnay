@@ -188,7 +188,6 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;back
 [data-theme=light] #pl img{background:#0c1626;border-radius:24px;padding:16px 18px;box-shadow:0 20px 50px -20px rgba(12,22,38,.5)}
 .hero .hl .tg{margin:1.3rem 0 0;max-width:none;color:#cfe4f6;font-size:clamp(.9rem,3.4vw,1.15rem)}
 
-.sb{display:none!important}
 .qb{padding:1.8rem 0 0}.qbox{position:relative;overflow:hidden;border-radius:22px;background:#0c1626;box-shadow:0 24px 50px -30px rgba(12,22,38,.6)}
 .qbox::before{content:"";position:absolute;inset:-80%;background:conic-gradient(from 0deg,transparent 0 68%,rgba(140,192,234,.7) 84%,transparent 100%);animation:qspin 7s linear infinite}
 .qin{position:relative;margin:2px;border-radius:20px;background:linear-gradient(120deg,#0b1424,#10243f);padding:1.1rem 1.3rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
