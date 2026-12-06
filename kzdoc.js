@@ -11,7 +11,7 @@ function words(n){n=Math.round(n*100)/100;let r=Math.floor(n),p=Math.round((n-r)
 const pad=(n,l)=>String(n).padStart(l,'0');
 const cnt=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}},next=(k,pre)=>pre+'-'+new Date().getFullYear()+'-'+pad(cnt(k)+1,4),bump=(k)=>{try{localStorage.setItem(k,cnt(k)+1)}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1,2)+'-'+pad(d.getDate(),2)},long=s=>(s?new Date(s+'T00:00:00'):new Date()).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-async function header(){const W=1190,H=250,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+async function header(o){const W=1190,H=250,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  try{await Promise.all([document.fonts.load('600 54px Cinzel'),document.fonts.load('italic 500 30px "Cormorant Garamond"')])}catch(e){}
  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#050912');g.addColorStop(1,'#10294d');x.fillStyle=g;x.fillRect(0,0,W,H);
  const r=x.createRadialGradient(W*.8,0,10,W*.8,0,420);r.addColorStop(0,'rgba(59,120,189,.35)');r.addColorStop(1,'rgba(59,120,189,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
@@ -21,9 +21,9 @@ async function header(){const W=1190,H=250,c=document.createElement('canvas');c.
  x.fillStyle='#ffffff';x.font='600 56px Cinzel, Cardo, Georgia, serif';sp('KNOWZA',lx,98,13);
  x.fillStyle='#9db8d8';x.font='italic 500 32px "Cormorant Garamond", Georgia, serif';sp('and Company',lx+4,144,7);
  x.fillStyle='#cfe4f6';x.font='italic 30px Georgia, serif';x.fillText('Taxes sorted. Business growing.',60,208);
- x.textAlign='right';x.fillStyle='#dbe6f2';x.font='27px Arial, Helvetica, sans-serif';['65A, Lane no. 7, Pratap Nagar,','Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 (WhatsApp)','contactadvocateimran@gmail.com','Serving clients across India'].forEach((t,i)=>x.fillText(t,W-52,62+i*38));
+ x.textAlign='right';x.fillStyle='#dbe6f2';x.font='27px Arial, Helvetica, sans-serif';const ls=['65A, Lane no. 7, Pratap Nagar,','Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 (WhatsApp)','contactadvocateimran@gmail.com'];if(!(o&&o.short))ls.push('Serving clients across India');ls.forEach((t,i)=>x.fillText(t,W-52,(o&&o.short?82:62)+i*38));
  return{bin:atob(c.toDataURL('image/jpeg',.93).split(',')[1]),w:W,h:H}}
-async function build(sp){const W=595,H=842,M=44,pages=[],hd=sp.brand?await header():null,hh=hd?W*hd.h/hd.w:0;let cur,y;
+async function build(sp){const W=595,H=842,M=44,pages=[],hd=sp.brand?await header({short:sp.short}):null,hh=hd?W*hd.h/hd.w:0;let cur,y;
  const col=c=>c.join(' '),T=(x,yy,s,z,b,c)=>cur.push('BT /F'+(b?2:1)+' '+z+' Tf '+col(c||[.1,.15,.25])+' rg '+x.toFixed(1)+' '+yy.toFixed(1)+' Td ('+esc(s)+') Tj ET'),R=(x,yy,w,h,c)=>cur.push(col(c)+' rg '+x+' '+yy+' '+w+' '+h+' re f'),L=(a,b,c,e,k)=>cur.push(col(k)+' RG 0.6 w '+a+' '+b+' m '+c+' '+e+' l S'),TR=(xr,yy,s,z,b,c)=>T(xr-tw(s,z,b),yy,s,z,b,c);
  const np=first=>{cur=[];pages.push(cur);if(first){if(hd){cur.push('q '+W+' 0 0 '+hh.toFixed(1)+' 0 '+(H-hh).toFixed(1)+' cm /Im1 Do Q');y=H-hh-34}else{R(0,H-80,W,80,[.04,.08,.15]);T(M,H-42,sp.seller||'',19,1,[1,1,1]);T(M,H-62,sp.sellerSub||'',9,0,[.7,.8,.92]);y=H-80-34}}else{T(M,H-40,sp.title+' '+(sp.no||'')+' (continued)',9,0,[.4,.45,.55]);L(M,H-48,W-M,H-48,[.85,.88,.93]);y=H-74}};
  const need=h=>{if(y-h<80)np(false)};

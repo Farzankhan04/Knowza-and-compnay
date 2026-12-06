@@ -95,27 +95,27 @@ dd();
  const G=['Contractors and professionals','Rent and property','Commission and business benefits','Interest, dividend and funds','Payments to partners','Purchases, e-commerce and others'];
  const FM='Form 140 (earlier 26Q)',F141='Form 141 (earlier 26QB, 26QC, 26QD)';
  const L=[
- ['c',0,'194C','Contractor, sub-contractor, job work, manpower supply','Section 393(1), Table Sl. 6(i)',{i:1,o:2},{t:'c',s:3e4,a:1e5},FM,'1023 (individual or HUF) or 1024 (others)'],
- ['jp',0,'194J','Professional fees, director fees, royalty, non-compete fees','Section 393(1), Table Sl. 6(iii)',10,{t:'a',a:5e4},FM,'1027'],
- ['jt',0,'194J','Technical services, call centre, film royalty','Section 393(1), Table Sl. 6(iii)',2,{t:'a',a:5e4},FM,'1026'],
- ['m',0,'194M','Contractor or professional paid by an individual or HUF not under audit','Section 393',2,{t:'a',a:5e6},F141,''],
- ['i2',1,'194-I(b)','Rent of land, building or furniture','Section 393(1), Table Sl. 2(ii)',10,{t:'m',a:5e4},FM,'1009'],
- ['i1',1,'194-I(a)','Rent of plant, machinery or equipment','Section 393(1), Table Sl. 2(ii)',2,{t:'m',a:5e4},FM,'1008'],
- ['ib',1,'194-IB','Rent paid by an individual or HUF not under audit','Section 393',2,{t:'m',a:5e4},F141,''],
- ['ia',1,'194-IA','Purchase of immovable property (not agricultural land)','Section 393(1), Table Sl. 3(i)',1,{t:'s',a:5e6,ge:1},F141,''],
- ['h',2,'194H','Commission or brokerage (not insurance)','Section 393(1), Table Sl. 1(ii)',2,{t:'a',a:2e4},FM,'1006'],
- ['r',2,'194R','Business benefit or perquisite (gifts, free trips etc.)','Section 393',10,{t:'a',a:2e4},FM,''],
- ['aB',3,'194A','Interest from a bank, co-operative bank or post office','Section 393(1), Table Sl. 5',10,{t:'a',a:5e4},FM,''],
- ['aS',3,'194A','Bank or post office interest, payee is a senior citizen','Section 393(1), Table Sl. 5',10,{t:'a',a:1e5},FM,''],
- ['aO',3,'194A','Interest paid by a company, firm or NBFC (not a bank)','Section 393(1), Table Sl. 5',10,{t:'a',a:1e4},FM,'1022'],
- ['d',3,'194','Dividend','Section 393',10,{t:'a',a:1e4},FM,''],
- ['k',3,'194K','Income from mutual fund units','Section 393',10,{t:'a',a:1e4},FM,''],
- ['t',4,'194T','Salary, remuneration, bonus, commission or interest paid to a partner','Section 393(3), Table Sl. 7',10,{t:'a',a:2e4},FM,'1067'],
- ['q',5,'194Q','Purchase of goods (on the amount above \u20b950 lakh in a year)','Section 393',.1,{t:'x',a:5e6},FM,'1031'],
- ['o',5,'194O','E-commerce operator paying a seller (limit applies to individual or HUF sellers)','Section 393',.1,{t:'a',a:5e5},FM,''],
- ['s',5,'194S','Transfer of virtual digital assets (crypto)','Section 393',1,{t:'a',a:5e4},FM,''],
- ['b',5,'194B','Winnings from lottery, crossword or card games','Section 393',30,{t:'s',a:1e4},FM,'']];
- const sel=q('td_s');G.forEach((g,gi)=>{const og=document.createElement('optgroup');og.label=g;L.filter(x=>x[1]==gi).forEach(x=>{const o=new Option(x[3]+'  ('+x[4].replace('Section ','')+')',x[0]);og.appendChild(o)});sel.appendChild(og)});
+ ['c',0,'194C','Contractor, sub-contractor, job work, manpower supply','Section 393(1), Table Sl. 6(i)',{i:1,o:2},{t:'c',s:3e4,a:1e5},FM,'1023 (individual or HUF payee) or 1024 (other payee)','1023 / 1024'],
+ ['jp',0,'194J','Professional fees, director fees, royalty, non-compete fees','Section 393(1), Table Sl. 6(iii)',10,{t:'a',a:5e4},FM,'1027','1027'],
+ ['jt',0,'194J','Technical services, call centre, film royalty','Section 393(1), Table Sl. 6(iii)',2,{t:'a',a:5e4},FM,'1026','1026'],
+ ['m',0,'194M','Contractor or professional paid by an individual or HUF not under audit','Section 393(1)',2,{t:'a',a:5e6},F141,'1025','1025'],
+ ['i2',1,'194-I(b)','Rent of land, building or furniture','Section 393(1), Table Sl. 2(ii)',10,{t:'m',a:5e4},FM,'1009','1009'],
+ ['i1',1,'194-I(a)','Rent of plant, machinery or equipment','Section 393(1), Table Sl. 2(ii)',2,{t:'m',a:5e4},FM,'1008','1008'],
+ ['ib',1,'194-IB','Rent paid by an individual or HUF not under audit','Section 393(1)',2,{t:'m',a:5e4},F141,'1007','1007'],
+ ['ia',1,'194-IA','Purchase of immovable property (not agricultural land)','Section 393(1), Table Sl. 3(i)',1,{t:'s',a:5e6,ge:1},F141,'1010','1010'],
+ ['h',2,'194H','Commission or brokerage (not insurance)','Section 393(1), Table Sl. 1(ii)',2,{t:'a',a:2e4},FM,'1006','1006'],
+ ['r',2,'194R','Business benefit or perquisite (gifts, free trips etc.)','Section 393(1), Table Sl. 8(iv)',10,{t:'a',a:2e4},FM,'1033 (1034 where the benefit is in kind and tax is paid first)','1033'],
+ ['aB',3,'194A','Interest from a bank, co-operative bank or post office','Section 393(1), Table Sl. 5(ii)',10,{t:'a',a:5e4},FM,'1021','1021'],
+ ['aS',3,'194A','Bank or post office interest, payee is a senior citizen','Section 393(1), Table Sl. 5(ii)',10,{t:'a',a:1e5},FM,'1020','1020'],
+ ['aO',3,'194A','Interest from any other payer (not a bank)','Section 393(1), Table Sl. 5(iii)',10,{t:'a',a:1e4},FM,'1022','1022'],
+ ['d',3,'194','Dividend','Section 393(1), Table Sl. 7',10,{t:'a',a:1e4},FM,'1029','1029'],
+ ['k',3,'194K','Income from mutual fund units','Section 393(1), Table Sl. 4(i)',10,{t:'a',a:1e4},FM,'1013','1013'],
+ ['t',4,'194T','Salary, remuneration, bonus, commission or interest paid to a partner','Section 393(3), Table Sl. 7',10,{t:'a',a:2e4},FM,'1067','1067'],
+ ['q',5,'194Q','Purchase of goods by a buyer with turnover above \u20b910 crore (on the amount above \u20b950 lakh a year)','Section 393(1), Table Sl. 8(ii)',.1,{t:'x',a:5e6},FM,'1031','1031'],
+ ['o',5,'194O','E-commerce operator paying a seller (limit applies to individual or HUF sellers)','Section 393(1), Table Sl. 8(v)',.1,{t:'a',a:5e5},FM,'1035','1035'],
+ ['s',5,'194S','Transfer of virtual digital assets (crypto), payer not a specified person','Section 393(1), Table Sl. 8(vi)',1,{t:'a',a:1e4},FM,'1037 (1038 in the in-kind cases)','1037'],
+ ['b',5,'194B','Winnings from lottery, crossword, card games, gambling or betting','Section 393(3), Table Sl. 1',30,{t:'s',a:1e4},FM,'1058 (1059 where paid in kind and tax is paid first)','1058']];
+ const sel=q('td_s');G.forEach((g,gi)=>{const og=document.createElement('optgroup');og.label=g;L.filter(x=>x[1]==gi).forEach(x=>{const o=new Option(x[3]+'  ('+x[4].replace('Section ','Sec. ')+'; code '+x[9]+')',x[0]);og.appendChild(o)});sel.appendChild(og)});
  const N=id=>+q(id).value||0,tl=(d,id)=>{const e=q(id);return e};
  function calc(){const x=L.find(r=>r[0]==sel.value),out=q('td_res'),a=N('td_a');q('td_pw').style.display=x[0]=='c'?'block':'none';q('td_mw').style.display=x[5]&&x[6].t=='m'?'block':'none';
   if(!a){out.innerHTML='<h3>Your result</h3><p style="margin-top:1rem;color:#8ea3bb">Choose the payment type and enter the amount to see the TDS rate and amount.</p>';return}
@@ -129,7 +129,7 @@ dd();
   else if(th.t=='x'){applies=tot>th.a;base=prior>=th.a?a:Math.max(0,tot-th.a)}
   const tds=applies?base*rate/100:0,lim=th.t=='c'?RR(th.s)+' a payment or '+RR(th.a)+' a year':th.t=='m'?RR(th.a)+' a month':th.t=='s'?RR(th.a)+' (single payment)':RR(th.a)+' a year';
   
-  const rows=[['Section (Income-tax Act, 2025)',x[4]],x[8]?['Payment code on the challan',x[8]]:0,['Rate applied',rate+'%'+(noPan?' (no PAN)':'')],['Limit for TDS',lim],['TDS applies?',applies?'Yes':'No, below the limit'],applies&&base!=a?['Amount TDS is calculated on',RR(base)]:0,['TDS to deduct now',RR(tds),1],['Net amount payable to the payee',RR(a-tds),1],['Earlier section number, for reference',x[2]]];
+  const rows=[['Section (Income-tax Act, 2025)',x[4]],['Payment code on the challan',x[8]],['Rate applied',rate+'%'+(noPan?' (no PAN)':'')],['Limit for TDS',lim],['TDS applies?',applies?'Yes':'No, below the limit'],applies&&base!=a?['Amount TDS is calculated on',RR(base)]:0,['TDS to deduct now',RR(tds),1],['Net amount payable to the payee',RR(a-tds),1],['Earlier section number, for reference',x[2]]];
   const due=applies?'<div class="rw"><span>Deposit the TDS by</span><b style="font-weight:400">7th of the next month (30 April for March)</b></div><div class="rw"><span>Reported in</span><b style="font-weight:400">'+x[7]+'</b></div>':'';
   out.innerHTML=`<h3>${x[3]}</h3><div class="big2" style="margin:.8rem 0">${RR(tds)}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${applies?(rate+'% TDS on '+RR(base)+'.'):'No TDS is required on this payment at the current limits.'} ${why}</p>${rows.filter(r=>r).map(r=>`<div class="rw"><span>${r[0]}</span><b style="font-weight:${r[2]?600:400}">${r[1]}</b></div>`).join('')}${due}<a class="btn" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I need help with TDS ('+x[4]+') compliance and returns.')}">Get help with TDS returns</a>`}
  const p=q('tds');p.addEventListener('input',calc);p.addEventListener('change',calc);calc()})();
