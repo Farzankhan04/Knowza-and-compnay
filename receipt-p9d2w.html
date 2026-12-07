@@ -16,6 +16,7 @@
 <div class="card"><h2>2. Details</h2><div class="g2"><label>Receipt number<input id="qn" maxlength="30"></label><label>Date of payment<input id="qd" type="date"></label></div>
 <div class="g2" style="margin-top:1rem"><label>Total fee agreed (&#8377;, optional)<input id="tf" type="number" min="0" inputmode="decimal" placeholder="0"></label><label>Received earlier (&#8377;, optional)<input id="pr" type="number" min="0" inputmode="decimal" placeholder="0"></label></div>
 <label style="margin-top:1rem">Notes<textarea id="nt" rows="2" maxlength="300"></textarea></label>
+<label style="margin-top:1.2rem">Signature on the PDF<select id="sg"><option value="n">Without signature (I will sign by hand)</option><option value="y">With signature (for sending online)</option></select></label><label id="spw" style="display:none;margin-top:.8rem">Signature passcode<input id="sp" type="password" autocomplete="off" placeholder="Needed once on this device"></label>
 <div class="qa"><button type="button" class="btn" id="dl">Download PDF</button><button type="button" class="btn o" id="sh">Share PDF</button><button type="button" class="btn o" id="cl">Clear all</button></div><p class="err" id="er" role="alert"></p><p class="nt">Use English letters only. The receipt number goes up by one each time you download a PDF on this device. If you fill the total fee, the balance due is shown on the receipt.</p></div></main>
 <script src="kzdoc.js?v=24"></script><script>
 (function(){const $=id=>document.getElementById(id),K=window.KZ,N=id=>+$(id).value||0;
@@ -27,14 +28,16 @@ function spec(){const er=$('er');er.textContent='';const cl=$('cn').value.trim()
  const all=cl+$('tw').value+$('rf').value+$('nt').value;if(/[^\x00-\xFF\u20b9\u2013\u2014\u2018\u2019\u201c\u201d]/.test(all)){er.textContent='Please use English letters only. The PDF cannot show other scripts.';return null}
  const no=$('qn').value.trim()||K.next('kzp','KR'),tf=N('tf'),pr=N('pr'),bal=Math.max(0,tf-pr-am),md=$('md').value;
  const tot=[];if(tf)tot.push(['Total fee agreed',K.rs(tf)]);if(pr)tot.push(['Received earlier',K.rs(pr)]);
- return{no,brand:true,short:1,title:'PAYMENT RECEIPT',meta:[['Receipt No.',no],['Date',K.long($('qd').value)]],
+ return{no,brand:true,short:1,signed:$('sg').value=='y',title:'PAYMENT RECEIPT',meta:[['Receipt No.',no],['Date',K.long($('qd').value)]],
   blocks:[{h:'Received from',lines:[cl]},{h:'Payment details',lines:['Mode: '+md,$('rf').value.trim()?'Reference: '+$('rf').value.trim():'']}],
   table:{cols:[{h:'No.',w:34},{h:'Towards',w:361},{h:'Amount (Rs.)',w:100,a:'r'}],rows:[[1,$('tw').value.trim()||'Professional fees',K.fmt(am)]]},
   totals:tot,band:['RECEIVED NOW',K.rs(am)],totals2:tf?[['Balance due',K.rs(bal),1]]:[],words:K.words(am),sections:[{h:'Notes',t:$('nt').value}],thanks:'Received with thanks.',sign:['For Knowza and Company','Advocate Imran Khan'],
   footer:['Knowza and Company | 65A, Lane no. 7, Pratap Nagar, Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 | contactadvocateimran@gmail.com | This is a computer-generated receipt.']}}
+async function sigOk(){if($('sg').value!='y')return true;const ok=await K.ensureSig($('sp').value.trim());if(!ok){$('spw').style.display='block';$('er').textContent=$('sp').value?'Wrong passcode. Please try again.':'Please enter the signature passcode.';return false}$('spw').style.display='none';return true}
+$('sg').onchange=async()=>{if($('sg').value=='y'){const ok=await K.ensureSig('');$('spw').style.display=ok?'none':'block'}else $('spw').style.display='none'};
 const fname=s=>'Receipt-'+$('cn').value.trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)+'-'+s.no.replace(/[^A-Za-z0-9]+/g,'-')+'.pdf';
 const bump=s=>{if(s.no===K.next('kzp','KR')){K.bump('kzp');$('qn').value=K.next('kzp','KR')}};
-$('dl').onclick=async()=>{const s=spec();if(!s)return;$('dl').disabled=true;try{await K.save(await K.build(s),fname(s));bump(s)}catch(e){$('er').textContent='Could not create the PDF. Please try again.'}$('dl').disabled=false};
-$('sh').onclick=async()=>{const s=spec();if(!s)return;try{if(await K.save(await K.build(s),fname(s),true))bump(s);else $('er').textContent='Sharing files is not supported here. Please use Download PDF.'}catch(e){}};
+$('dl').onclick=async()=>{const s=spec();if(!s)return;if(!(await sigOk()))return;$('dl').disabled=true;try{await K.save(await K.build(s),fname(s));bump(s)}catch(e){$('er').textContent='Could not create the PDF. Please try again.'}$('dl').disabled=false};
+$('sh').onclick=async()=>{const s=spec();if(!s)return;if(!(await sigOk()))return;try{if(await K.save(await K.build(s),fname(s),true))bump(s);else $('er').textContent='Sharing files is not supported here. Please use Download PDF.'}catch(e){}};
 window.__t={spec,build:K.build}})();
 </script></body></html>

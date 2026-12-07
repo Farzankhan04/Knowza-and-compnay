@@ -18,6 +18,7 @@
 <label style="margin-top:1rem">Due date (optional)<input id="dd" type="date"></label>
 <label style="margin-top:1rem">Payment details (UPI, bank account etc.)<textarea id="pd" rows="3" maxlength="400" placeholder="UPI ID, account name, account number, IFSC"></textarea></label>
 <label style="margin-top:1rem">Notes<textarea id="nt" rows="2" maxlength="400">Thank you for your business.</textarea></label>
+<label style="margin-top:1.2rem">Signature on the PDF<select id="sg"><option value="n">Without signature (I will sign by hand)</option><option value="y">With signature (for sending online)</option></select></label><label id="spw" style="display:none;margin-top:.8rem">Signature passcode<input id="sp" type="password" autocomplete="off" placeholder="Needed once on this device"></label>
 <div class="qa"><button type="button" class="btn" id="dl">Download PDF</button><button type="button" class="btn o" id="sh">Share PDF</button><button type="button" class="btn o" id="cl">Clear all</button></div><p class="err" id="er" role="alert"></p><p class="nt">Use English letters only. The invoice number goes up by one each time you download a PDF on this device. The supplier GSTIN is added automatically.</p></div></main><datalist id="sv"><option value="GST Registration &amp; Returns"><option value="Income Tax Returns &amp; Refunds"><option value="Digital Signature Class-3 &amp; Combo"><option value="Private Ltd Company Incorporation"><option value="Partnership &amp; LLP Registration"><option value="Society / Trust / NGO Registrations"><option value="MSME-Udyam Registration"><option value="ISO 9001:2026 Certification"><option value="NGO Darpan &amp; CSR Registration"><option value="Start-up India Registration"><option value="Import Export License (IEC Code)"><option value="Shop &amp; Establishment Registration"><option value="PF / ESI Registration &amp; Filing"><option value="FSSAI Registration &amp; Annual Return"><option value="Proprietorship Firm Registration"><option value="Accounting &amp; Bookkeeping Services"></datalist>
 <script src="kzdoc.js?v=24"></script><script>
 (function(){const $=id=>document.getElementById(id),K=window.KZ,rows=$('rows');
@@ -35,14 +36,16 @@ function spec(){const er=$('er');er.textContent='';const it=items().filter(i=>i.
  const m=money(),no=$('qn').value.trim()||K.next('kzi','KI'),pos=m.del?'Delhi (07)':($('st').value.trim()||'Another state');
  const meta=[['Invoice No.',no],['Date',K.long($('qd').value)]];if($('dd').value)meta.push(['Due date',K.long($('dd').value)]);meta.push(['Place of supply',pos]);
  const tot=[['Taxable value',K.rs(m.sub)]];if(m.g){if(m.del){tot.push(['CGST @ 9%',K.rs(m.cg)],['SGST @ 9%',K.rs(m.sg)])}else tot.push(['IGST @ 18%',K.rs(m.ig)])}
- return{no,brand:true,short:1,title:m.g?'TAX INVOICE':'INVOICE',meta,
+ return{no,brand:true,short:1,signed:$('sg').value=='y',title:m.g?'TAX INVOICE':'INVOICE',meta,
   blocks:[{h:'Billed to',lines:[cl,$('ca').value.trim(),gs?'GSTIN: '+gs:'']},{h:'Supplier',lines:['Knowza and Company','GSTIN: 07JMHPK1301L1Z1','State: Delhi (07)']}],
   table:{cols:[{h:'No.',w:34},{h:'Description of service',w:300},{h:'SAC',w:64},{h:'Amount (Rs.)',w:97,a:'r'}],rows:it.map((x,i)=>[i+1,x.s,x.c||'-',K.fmt(x.a)])},
   totals:tot,band:['TOTAL',K.rs(m.tot)],words:K.words(m.tot),sections:[{h:'Payment details',t:$('pd').value},{h:'Notes',t:$('nt').value}],thanks:'',sign:['For Knowza and Company','Advocate Imran Khan'],
   footer:['Knowza and Company | 65A, Lane no. 7, Pratap Nagar, Mayur Vihar, Phase-1, Delhi - 110091 | GSTIN 07JMHPK1301L1Z1','+91 92208 48705 | contactadvocateimran@gmail.com | This is a computer-generated invoice.']}}
+async function sigOk(){if($('sg').value!='y')return true;const ok=await K.ensureSig($('sp').value.trim());if(!ok){$('spw').style.display='block';$('er').textContent=$('sp').value?'Wrong passcode. Please try again.':'Please enter the signature passcode.';return false}$('spw').style.display='none';return true}
+$('sg').onchange=async()=>{if($('sg').value=='y'){const ok=await K.ensureSig('');$('spw').style.display=ok?'none':'block'}else $('spw').style.display='none'};
 const fname=s=>'Invoice-'+$('cn').value.trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)+'-'+s.no.replace(/[^A-Za-z0-9]+/g,'-')+'.pdf';
 const bump=s=>{if(s.no===K.next('kzi','KI')){K.bump('kzi');$('qn').value=K.next('kzi','KI')}};
-$('dl').onclick=async()=>{const s=spec();if(!s)return;$('dl').disabled=true;try{await K.save(await K.build(s),fname(s));bump(s)}catch(e){$('er').textContent='Could not create the PDF. Please try again.'}$('dl').disabled=false};
-$('sh').onclick=async()=>{const s=spec();if(!s)return;try{if(await K.save(await K.build(s),fname(s),true))bump(s);else $('er').textContent='Sharing files is not supported here. Please use Download PDF.'}catch(e){}};
+$('dl').onclick=async()=>{const s=spec();if(!s)return;if(!(await sigOk()))return;$('dl').disabled=true;try{await K.save(await K.build(s),fname(s));bump(s)}catch(e){$('er').textContent='Could not create the PDF. Please try again.'}$('dl').disabled=false};
+$('sh').onclick=async()=>{const s=spec();if(!s)return;if(!(await sigOk()))return;try{if(await K.save(await K.build(s),fname(s),true))bump(s);else $('er').textContent='Sharing files is not supported here. Please use Download PDF.'}catch(e){}};
 window.__t={spec,build:K.build}})();
 </script></body></html>
