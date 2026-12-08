@@ -19,13 +19,13 @@ async function header(o){const W=1190,H=250,c=document.createElement('canvas');c
  try{await Promise.all([document.fonts.load('600 54px Cinzel'),document.fonts.load('italic 500 30px "Cormorant Garamond"')])}catch(e){}
  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#050912');g.addColorStop(1,'#10294d');x.fillStyle=g;x.fillRect(0,0,W,H);
  const r=x.createRadialGradient(W*.8,0,10,W*.8,0,420);r.addColorStop(0,'rgba(59,120,189,.35)');r.addColorStop(1,'rgba(59,120,189,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
- const im=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='logo.png'});let lx=60;
- if(im){const h=118,w=h*im.width/im.height;x.drawImage(im,60,36,w,h);lx=60+w+30}
+ const im=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='logo.png'});let lx=46;
+ if(im){const h=90,w=h*im.width/im.height;x.drawImage(im,46,44,w,h);lx=46+w+22}
  const sp=(t,px,py,gap)=>{for(const ch of t){x.fillText(ch,px,py);px+=x.measureText(ch).width+gap}};
- x.fillStyle='#ffffff';x.font='600 56px Cinzel, Cardo, Georgia, serif';sp('KNOWZA',lx,98,13);
- x.fillStyle='#9db8d8';x.font='italic 500 32px "Cormorant Garamond", Georgia, serif';sp('and Company',lx+4,144,7);
- x.fillStyle='#cfe4f6';x.font='italic 30px Georgia, serif';x.fillText('Taxes sorted. Business growing.',60,208);
- x.textAlign='right';x.fillStyle='#dbe6f2';x.font='27px Arial, Helvetica, sans-serif';const ls=['65A, Lane no. 7, Pratap Nagar,','Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 (WhatsApp)','contactadvocateimran@gmail.com'];if(!(o&&o.short))ls.push('Serving clients across India');ls.forEach((t,i)=>x.fillText(t,W-52,(o&&o.short?82:62)+i*38));
+ x.fillStyle='#ffffff';x.font='600 45px Cinzel, Cardo, Georgia, serif';sp('KNOWZA',lx,92,10);
+ x.fillStyle='#9db8d8';x.font='italic 500 26px "Cormorant Garamond", Georgia, serif';sp('and Company',lx+3,130,6);
+ x.fillStyle='#cfe4f6';x.font='italic 25px Georgia, serif';x.fillText('Taxes sorted. Business growing.',46,206);
+ x.textAlign='right';x.fillStyle='#dbe6f2';x.font='23px Arial, Helvetica, sans-serif';const ls=['65A, Lane no. 7, Pratap Nagar,','Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 (WhatsApp)','contactadvocateimran@gmail.com'];if(!(o&&o.short))ls.push('Serving clients across India');ls.forEach((t,i)=>x.fillText(t,W-48,(o&&o.short?76:56)+i*34));
  return{bin:atob(c.toDataURL('image/jpeg',.93).split(',')[1]),w:W,h:H}}
 async function build(sp){const W=595,H=842,M=44,pages=[],hd=sp.brand?await header({short:sp.short}):null,sg=sp.signed?SIG:null,hh=hd?W*hd.h/hd.w:0;let cur,y;
  const col=c=>c.join(' '),T=(x,yy,s,z,b,c)=>cur.push('BT /F'+(b?2:1)+' '+z+' Tf '+col(c||[.1,.15,.25])+' rg '+x.toFixed(1)+' '+yy.toFixed(1)+' Td ('+esc(s)+') Tj ET'),R=(x,yy,w,h,c)=>cur.push(col(c)+' rg '+x+' '+yy+' '+w+' '+h+' re f'),L=(a,b,c,e,k)=>cur.push(col(k)+' RG 0.6 w '+a+' '+b+' m '+c+' '+e+' l S'),TR=(xr,yy,s,z,b,c)=>T(xr-tw(s,z,b),yy,s,z,b,c);
@@ -42,7 +42,7 @@ async function build(sp){const W=595,H=842,M=44,pages=[],hd=sp.brand?await heade
  if(sp.band){need(54);y-=12;R(mid-10,y-9,W-M-mid+10,28,[.04,.08,.15]);T(mid,y,sp.band[0],11,1,[1,1,1]);TR(W-M-10,y,sp.band[1],12.5,1,[1,1,1]);y-=36}tot(sp.totals2);
  if(sp.words){y-=4;wrap('Amount in words: '+sp.words,9.5,W-2*M).forEach(s=>{need(14);T(M,y,s,9.5,0,[.3,.36,.46]);y-=13});y-=8}
  (sp.sections||[]).forEach(s=>{if(!s.t||!s.t.trim())return;need(44);T(M,y,s.h.toUpperCase(),8,1,[.45,.52,.62]);y-=15;wrap(s.t,9.5,W-2*M).forEach(l=>{need(14);T(M,y,l,9.5,0,[.3,.36,.46]);y-=13});y-=8});
- if(sp.sign){need(sg?130:100);y-=14;if(sp.thanks)T(M,y,sp.thanks,10,0,[.3,.36,.46]);y-=44;if(sg){let w=132,h=w*sg.h/sg.w;if(h>40){h=40;w=h*sg.w/sg.h}cur.push('q '+w.toFixed(1)+' 0 0 '+h.toFixed(1)+' '+(W-M-170+(170-w)/2).toFixed(1)+' '+(y+3).toFixed(1)+' cm /Im2 Do Q')}L(W-M-170,y,W-M,y,[.5,.55,.65]);y-=14;TR(W-M,y,sp.sign[0],9.5,1);y-=13;TR(W-M,y,sp.sign[1]||'',9.5,0,[.3,.36,.46])}
+ if(sp.sign){const cx=W-M-85;need(sg?130:100);y-=14;if(sp.thanks)T(M,y,sp.thanks,10,0,[.3,.36,.46]);y-=44;if(sg){let w=132,h=w*sg.h/sg.w;if(h>40){h=40;w=h*sg.w/sg.h}cur.push('q '+w.toFixed(1)+' 0 0 '+h.toFixed(1)+' '+(cx-w/2).toFixed(1)+' '+(y+3).toFixed(1)+' cm /Im2 Do Q')}L(cx-85,y,cx+85,y,[.5,.55,.65]);y-=14;T(cx-tw(sp.sign[0],9.5,1)/2,y,sp.sign[0],9.5,1);y-=13;T(cx-tw(sp.sign[1]||'',9.5)/2,y,sp.sign[1]||'',9.5,0,[.3,.36,.46])}
  pages.forEach((p,i)=>{cur=p;L(M,52,W-M,52,[.8,.84,.9]);(sp.footer||[]).forEach((f,k)=>T(M,40-k*10,f,7,0,[.4,.45,.55]));TR(W-M,30,'Page '+(i+1)+' of '+pages.length,7,0,[.4,.45,.55])});
  const ob=[],add=s=>ob.push(s);add('<</Type/Catalog/Pages 2 0 R>>');add('');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');
  const xo=[];const img=(d,n)=>{add('<</Type/XObject/Subtype/Image/Width '+d.w+'/Height '+d.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+d.bin.length+'>>\nstream\n'+d.bin+'\nendstream');xo.push('/'+n+' '+ob.length+' 0 R')};if(hd)img(hd,'Im1');if(sg)img(sg,'Im2');const kids=[];

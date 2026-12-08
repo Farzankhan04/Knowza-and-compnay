@@ -168,13 +168,13 @@ dd();
  try{await Promise.all([document.fonts.load('600 54px Cinzel'),document.fonts.load('italic 500 30px "Cormorant Garamond"')])}catch(e){}
  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#050912');g.addColorStop(1,'#10294d');x.fillStyle=g;x.fillRect(0,0,W,H);
  const r=x.createRadialGradient(W*.8,0,10,W*.8,0,420);r.addColorStop(0,'rgba(59,120,189,.35)');r.addColorStop(1,'rgba(59,120,189,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
- const im=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='logo.png'});let lx=60;
- if(im){const h=118,w=h*im.width/im.height;x.drawImage(im,60,36,w,h);lx=60+w+30}
+ const im=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='logo.png'});let lx=46;
+ if(im){const h=90,w=h*im.width/im.height;x.drawImage(im,46,44,w,h);lx=46+w+22}
  const sp=(t,px,py,gap)=>{for(const ch of t){x.fillText(ch,px,py);px+=x.measureText(ch).width+gap}};
- x.fillStyle='#ffffff';x.font='600 56px Cinzel, Cardo, Georgia, serif';sp('KNOWZA',lx,98,13);
- x.fillStyle='#9db8d8';x.font='italic 500 32px "Cormorant Garamond", Georgia, serif';sp('and Company',lx+4,144,7);
- x.fillStyle='#cfe4f6';x.font='italic 30px Georgia, serif';x.fillText('Taxes sorted. Business growing.',60,208);
- x.textAlign='right';x.fillStyle='#dbe6f2';x.font='27px Arial, Helvetica, sans-serif';['65A, Lane no. 7, Pratap Nagar,','Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 (WhatsApp)','contactadvocateimran@gmail.com','Serving clients across India'].forEach((t,i)=>x.fillText(t,W-52,62+i*38));
+ x.fillStyle='#ffffff';x.font='600 45px Cinzel, Cardo, Georgia, serif';sp('KNOWZA',lx,92,10);
+ x.fillStyle='#9db8d8';x.font='italic 500 26px "Cormorant Garamond", Georgia, serif';sp('and Company',lx+3,130,6);
+ x.fillStyle='#cfe4f6';x.font='italic 25px Georgia, serif';x.fillText('Taxes sorted. Business growing.',46,206);
+ x.textAlign='right';x.fillStyle='#dbe6f2';x.font='23px Arial, Helvetica, sans-serif';['65A, Lane no. 7, Pratap Nagar,','Mayur Vihar, Phase-1, Delhi - 110091','+91 92208 48705 (WhatsApp)','contactadvocateimran@gmail.com','Serving clients across India'].forEach((t,i)=>x.fillText(t,W-48,56+i*34));
  const u=atob(c.toDataURL('image/jpeg',.93).split(',')[1]);return{bin:u,w:W,h:H}}
  async function pdf(d){const hd=await kzHeader(),W=595,H=842,M=48,hh=W*hd.h/hd.w,pages=[],date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});let cur,y;
   const esc=s=>clean(s).replace(/[^\x20-\x7E]/g,'?').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');

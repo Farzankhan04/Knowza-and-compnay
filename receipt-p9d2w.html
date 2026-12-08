@@ -18,7 +18,7 @@
 <label style="margin-top:1rem">Notes<textarea id="nt" rows="2" maxlength="300"></textarea></label>
 <label style="margin-top:1.2rem">Signature on the PDF<select id="sg"><option value="n">Without signature (I will sign by hand)</option><option value="y">With signature (for sending online)</option></select></label><label id="spw" style="display:none;margin-top:.8rem">Signature passcode<input id="sp" type="password" autocomplete="off" placeholder="Needed once on this device"></label>
 <div class="qa"><button type="button" class="btn" id="dl">Download PDF</button><button type="button" class="btn o" id="sh">Share PDF</button><button type="button" class="btn o" id="cl">Clear all</button></div><p class="err" id="er" role="alert"></p><p class="nt">Use English letters only. The receipt number goes up by one each time you download a PDF on this device. If you fill the total fee, the balance due is shown on the receipt.</p></div></main>
-<script src="kzdoc.js?v=24"></script><script>
+<script src="kzdoc.js?v=26"></script><script>
 (function(){const $=id=>document.getElementById(id),K=window.KZ,N=id=>+$(id).value||0;
 function sync(){$('tt').textContent='\u20b9'+K.fmt(N('am'));const tf=N('tf');$('ts').textContent=tf?'Balance due \u20b9'+K.fmt(Math.max(0,tf-N('pr')-N('am'))):''}
 document.addEventListener('input',sync);
