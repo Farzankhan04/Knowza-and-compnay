@@ -1,5 +1,5 @@
 const R=n=>'\u20b9'+Math.round(n).toLocaleString('en-IN'),$=s=>document.querySelector(s),V=id=>+document.getElementById(id).value||0;
-document.querySelectorAll('.tabs>.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tabs>.tab,.pnl').forEach(x=>{x.classList.remove('on');x.removeAttribute&&x.setAttribute('aria-selected','false')});t.classList.add('on');t.setAttribute('aria-selected','true');document.getElementById(t.dataset.p).classList.add('on');history.replaceState(null,'','#'+t.dataset.p)});
+document.querySelectorAll('.tabs>.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tabs>.tab,.pnl').forEach(x=>{x.classList.remove('on');x.removeAttribute&&x.setAttribute('aria-selected','false')});t.classList.add('on');t.setAttribute('aria-selected','true');try{t.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}document.getElementById(t.dataset.p).classList.add('on');history.replaceState(null,'','#'+t.dataset.p)});
 if(location.hash){const t=document.querySelector('.tab[data-p="'+location.hash.slice(1)+'"]');t&&t.click()}
 const wl=m=>WA+encodeURIComponent(m);
 /* INCOME TAX UI */
@@ -154,7 +154,7 @@ dd();
  const p=q('itrform');p.addEventListener('input',calc);p.addEventListener('change',calc);calc()})();
 /* DOWNLOAD / SHARE FOR RESULTS */
 (function(){
- const MAP={incometax:['tres','Income tax estimate, tax year 2026-27'],gst:['gres','GST calculation'],gstlate:['lt_res','GST late fee and interest'],tds:['td_res','TDS calculation, FY 2026-27'],itrform:['if_res','ITR form suggestion']};
+ const MAP={incometax:['tres','Income tax estimate, tax year 2026-27'],gst:['gres','GST calculation'],gstlate:['lt_res','GST late fee and interest'],tds:['td_res','TDS calculation, FY 2026-27'],itrform:['if_res','ITR form suggestion'],advtax:['at_out','Advance tax estimate, tax year 2026-27']};
  const clean=s=>String(s).replace(/\u20b9\s?/g,'Rs. ').replace(/[\u2013\u2014]/g,'-').replace(/\u2192/g,'->').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
  const vis=(el,root)=>{for(let e=el;e&&e!==root;e=e.parentElement){if(e.classList&&e.classList.contains('hide'))return false;if(e.style&&e.style.display==='none')return false}return true};
  const money=v=>'\u20b9'+Number(v).toLocaleString('en-IN');
@@ -231,3 +231,42 @@ dd();
  q('iv_dl').onclick=async()=>{const s=spec();if(!s)return;try{await K.save(await K.build(s),nm(s))}catch(e){alert('Could not create the PDF. Please try again.')}};
  q('iv_sh').onclick=async()=>{const s=spec();if(!s)return;try{if(!(await K.save(await K.build(s),nm(s),true)))alert('Sharing files is not supported here. Please use Download PDF.')}catch(e){}};
  window.__iv={spec,build:K.build}})();
+
+/* ADVANCE TAX CALCULATOR (tax year 2026-27) */
+(function(){const root=document.getElementById('advtax'),host=document.getElementById('at_form');if(!root||!host||typeof scen!=='function')return;
+ const RR=n=>'\u20b9'+Math.round(n).toLocaleString('en-IN');
+ [...document.querySelectorAll('#incometax details.acc')].slice(0,7).forEach(d=>{const c=d.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.id='at_'+e.id);host.appendChild(c)});
+ const ALL='ind,huf,aop,ajp,firm,dom,for,coop,loc';
+ const g1=host.querySelector('details.acc .g2');g1.insertAdjacentHTML('beforeend','<label data-for="'+ALL+'">Tax regime to use<select id="at_sel"></select></label>');
+ document.getElementById('at_sel').innerHTML='<option value="-1">Lowest tax (recommended)</option>';const bz=document.getElementById('at_biz').closest('.g2');bz.insertAdjacentHTML('beforeend','<label class="chk" data-for="ind,huf,firm"><input type="checkbox" id="at_pre"> I declare this business income under the presumptive scheme (44AD / 44ADA)</label>');
+ host.insertAdjacentHTML('beforeend','<details class="acc" data-for="'+ALL+'"><summary>8. TDS and TCS for the year</summary><div class="g2"><label>TDS and TCS expected for the year (&#8377;)<input id="at_paid" type="number" min="0" inputmode="decimal" placeholder="0"><small>Tax already deducted at source on salary, interest, rent etc.</small></label></div></details><details class="acc" data-for="'+ALL+'"><summary>9. Advance tax already paid</summary><div class="g2"><label>Paid from 1 April to 15 June (&#8377;)<input id="at_p1" type="number" min="0" inputmode="decimal" placeholder="0"></label><label>Paid from 16 June to 15 September (&#8377;)<input id="at_p2" type="number" min="0" inputmode="decimal" placeholder="0"></label><label>Paid from 16 September to 15 December (&#8377;)<input id="at_p3" type="number" min="0" inputmode="decimal" placeholder="0"></label><label>Paid from 16 December to 31 March (&#8377;)<input id="at_p4" type="number" min="0" inputmode="decimal" placeholder="0"></label><label>Months to pay the balance after 31 March (for 234B)<input id="at_m" type="number" min="0" max="12" inputmode="numeric" placeholder="e.g. 4"><small>From 1 April 2027 to the day you pay any balance tax. Optional.</small></label></div></details>');
+ const $=id=>document.getElementById(id),gv=id=>{const e=$('at_'+id);return e&&!e.closest('.hide')?(+e.value||0):0},gc=id=>{const e=$('at_'+id);return !!(e&&!e.closest('.hide')&&e.checked)};
+ const DATES=[['15 June 2026',15,new Date(2026,5,15),12,3],['15 September 2026',45,new Date(2026,8,15),36,3],['15 December 2026',75,new Date(2026,11,15),null,3],['15 March 2027',100,new Date(2027,2,15),null,1]];
+ let selName='';
+ function readP(){const tp=$('at_tp').value,P={tp};['sal','basic','hraRecv','rent','otherEx','pt','rent2','mun','hpInt','selfInt','biz','stcg111','l112a','lOth','stcgOth','intSav','intFD','div','othInc','win','vda','agri','d80c','d1b','d2','dself','dpar','d80e','d80g','dOth'].forEach(k=>P[k]=gv(k));
+  P.res=$('at_res').value=='r';P.age=+$('at_age').value;P.metro=$('at_metro').value=='m';P.parsen=gc('parsen');P.mmr=tp=='aop'&&($('at_ashare').value=='i'||$('at_amem').value=='y');P.turnHi=$('at_dturn').value=='hi';P.bab=gc('dbab');P.bae=gc('cbae');P.book=gv('dbook');return P}
+ function calc(){const tp=$('at_tp').value;root.querySelectorAll('[data-for]').forEach(e=>e.classList.toggle('hide',!e.dataset.for.split(',').includes(tp)));
+  const out=$('at_out'),P=readP(),inc=Math.abs(P.sal)+Math.abs(P.rent2)+Math.abs(P.biz)+P.stcg111+P.l112a+P.lOth+P.stcgOth+P.intSav+P.intFD+P.div+P.othInc+P.win+P.vda;
+  if(!inc){out.innerHTML='<h3>Your result</h3><p style="margin-top:1rem;color:#8ea3bb">Enter your income to see the advance tax and the due dates.</p>';return}
+  const sc=scen(P);let best=0;sc.forEach((s,i)=>{if(s.r.total<sc[best].r.total)best=i});
+  const sel=$('at_sel');const keep=selName;sel.innerHTML='<option value="-1">Lowest tax ('+sc[best].name+')</option>'+sc.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').join('');if(sc.some((s,i)=>String(i)===keep))sel.value=keep;else sel.value='-1';selName=sel.value;
+  const idx=sel.value=='-1'?best:+sel.value,s=sc[idx],total=s.r.total,tds=gv('paid'),net=Math.max(0,total-tds);
+  const pre=gc('pre'),hasBiz=P.biz!==0||pre,senior=P.tp=='ind'&&P.res&&P.age>=1&&!hasBiz,need=net>=1e4&&!senior;
+  const per=[gv('p1'),gv('p2'),gv('p3'),gv('p4')],cum=[];per.reduce((a,v,i)=>{cum[i]=a+v;return a+v},0);
+  const sched=pre?[DATES[3]]:DATES,now=new Date();now.setHours(0,0,0,0);
+  let rows='',i234c=0,detail='';
+  sched.forEach(d=>{const k=DATES.indexOf(d),target=net*d[1]/100,paidTo=cum[k],due=Math.max(0,target-(k?cum[k-1]:0)),state=d[2]<now?' (date passed)':'';
+   rows+=`<div class="rw"><span>By ${d[0]}${state}<br><small style="color:#8ea3bb">${pre&&k==3?'Single instalment':d[1]+'% of the tax, cumulative'}</small></span><b style="font-weight:600">${need?RR(target):'Nil'}</b></div>`;
+   if(need){const thr=d[3]!=null?net*d[3]/100:target,short=Math.max(0,target-paidTo),exempt=d[3]!=null&&paidTo>=thr,it=exempt?0:short*.01*d[4];i234c+=it;if(per.some(v=>v>0)||true)detail+=`<div class="rw"><span>Paid by ${d[0].replace(' 202',' 202')}: ${RR(paidTo)}<br><small style="color:#8ea3bb">Shortfall ${RR(exempt?0:short)}, interest for ${d[4]} month${d[4]>1?'s':''}</small></span><b style="font-weight:400">${RR(it)}</b></div>`}});
+  const adv=cum[3],m=gv('m'),s234b=need&&adv<.9*net?(net-adv):0,i234b=s234b&&m?s234b*.01*m:0;
+  const nextD=sched.find(d=>d[2]>=now),nxt=nextD?'<div class="rw"><span>Next due date</span><b style="font-weight:600">'+nextD[0]+' ('+Math.round((nextD[2]-now)/864e5)+' days)</b></div>':'<div class="rw"><span>Next due date</span><b style="font-weight:400">All dates for this tax year have passed</b></div>';
+  const msg=senior?'You are a resident senior citizen with no business income, so advance tax is not required.':need?'Advance tax is required because the tax after TDS and TCS is '+RR(net)+', which is Rs 10,000 or more.':'Advance tax is not required, since the tax after TDS and TCS is below Rs 10,000.';
+  out.innerHTML=`<h3>Advance tax, tax year 2026-27</h3><div class="big2" style="margin:.8rem 0">${senior||!need?'Nil':RR(net)}</div><p style="color:#a9bbd0;margin-bottom:1.2rem">${msg}</p>
+  <div class="rw"><span>Estimated total tax (${s.name})</span><b style="font-weight:400">${RR(total)}</b></div><div class="rw"><span>Less: TDS and TCS</span><b style="font-weight:400">${RR(Math.min(tds,total))}</b></div><div class="rw"><span>Net tax payable in advance</span><b style="font-weight:600">${RR(net)}</b></div>
+  <h3 style="font-size:1.05rem;margin:1.2rem 0 .4rem">Instalment schedule</h3>${rows}${nxt}
+  ${need?`<h3 style="font-size:1.05rem;margin:1.2rem 0 .4rem">Interest if instalments are short</h3>${detail}<div class="rw"><span>Interest for deferment (section 425, earlier 234C)</span><b style="font-weight:600">${RR(i234c)}</b></div><div class="rw"><span>Interest for short payment (section 424, earlier 234B)${s234b?'<br><small style="color:#8ea3bb">Advance tax paid is below 90%. 1% a month on '+RR(s234b)+(m?'':', about '+RR(s234b*.01)+' a month')+'</small>':'<br><small style="color:#8ea3bb">Advance tax paid is 90% or more, or not required</small>'}</span><b style="font-weight:600">${m?RR(i234b):(s234b?'Enter months':RR(0))}</b></div>`:''}
+  <p style="color:#8ea3bb;font-size:.85rem;margin-top:1rem">Presumptive taxpayers (44AD, 44ADA) pay 100% in one instalment by 15 March. Payments made by 31 March count as advance tax.</p>
+  <a class="btn" style="margin-top:1.2rem" target="_blank" rel="noopener" href="${wl('Hello Knowza and Company, I used the advance tax calculator (net tax '+RR(net)+') and need help with paying advance tax.')}">Get help with advance tax</a>`}
+ root.addEventListener('input',calc);root.addEventListener('change',e=>{if(e.target.id=='at_sel')selName=e.target.value;if(e.target.id=='at_tp')selName='';calc()});calc();
+ window.__adv={calc};
+})();
